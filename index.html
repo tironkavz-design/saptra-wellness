@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saptra Discovery — Curated Yoga in Chennai</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="A curated, commission-free Chennai yoga directory connecting practitioners with authentic teachers, heritage lineages, and mindful studios." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F7F4EF;
@@ -14,34 +15,124 @@
       --ink: #1F2E25;
       --muted: #5C6B61;
       --accent: #C46D4E;
+      --accent-soft: #F4E6DF;
       --border: #E5DFD5;
       --pill-bg: #EFECE6;
+      --shadow-sm: 0 2px 10px rgba(31, 46, 37, 0.04);
+      --shadow-md: 0 12px 28px rgba(31, 46, 37, 0.07);
+      --shadow-lg: 0 24px 56px rgba(31, 46, 37, 0.18);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    header {
+
+    body.scroll-locked {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    .card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 24px;
+      padding: 24px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       border-bottom: 1px solid var(--border);
     }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
       font-weight: 600;
       letter-spacing: -0.01em;
+      line-height: 1.1;
+      text-decoration: none;
     }
-    .brand span { color: var(--accent); font-style: italic; font-weight: 500; }
-    .nav-cta {
+
+    .brand span {
+      color: var(--accent);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .btn-primary {
       background: var(--ink);
       color: var(--bg);
       text-decoration: none;
@@ -50,13 +141,50 @@
       font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
-      border: none;
+      border: 1px solid var(--ink);
+      transition: background var(--transition), transform var(--transition), color var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
     }
+
+    .btn-primary:hover {
+      background: #2c3f34;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: border-color var(--transition), background var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--pill-bg);
+    }
+
+    /* Hero & Filter Panel */
     .hero {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 56px 24px 36px;
+      padding: 52px 24px 28px;
     }
+
     .eyebrow {
       text-transform: uppercase;
       letter-spacing: 0.14em;
@@ -65,276 +193,1743 @@
       color: var(--accent);
       margin-bottom: 12px;
     }
+
     h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.75rem);
       font-weight: 500;
-      line-height: 1.1;
-      max-width: 680px;
+      line-height: 1.08;
+      max-width: 700px;
       margin-bottom: 16px;
+      letter-spacing: -0.015em;
     }
+
     .subtitle {
       color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 560px;
+      font-size: 1.04rem;
+      max-width: 580px;
       margin-bottom: 32px;
     }
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .tab {
-      background: transparent;
+
+    .filter-panel {
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 8px 18px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 40px 12px 42px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.925rem;
+      color: var(--ink);
+      background: var(--bg);
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: var(--pill-bg);
+      color: var(--ink);
+    }
+
+    .filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      min-width: 112px;
+      padding-right: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .filter-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
       border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.875rem;
+      font-size: 0.825rem;
       font-weight: 500;
       color: var(--muted);
       cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .tab.active {
+
+    .filter-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
       background: var(--ink);
       color: var(--bg);
       border-color: var(--ink);
     }
-    .filters {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
-      background: var(--surface);
-      padding: 16px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
+      padding-top: 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
     }
-    select, input[type="text"] {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.875rem;
+
+    .results-count strong {
       color: var(--ink);
-      background: var(--bg);
+      font-weight: 600;
     }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 2px 4px;
+      display: none;
+    }
+
+    .reset-link.visible {
+      display: inline-block;
+    }
+
+    .reset-link:hover {
+      color: var(--ink);
+    }
+
+    /* Main Grid */
     main {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 24px 80px;
+      padding: 4px 24px 72px;
+      flex: 1;
     }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 24px;
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      gap: 18px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
+
     .card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(31, 46, 37, 0.06);
+      box-shadow: var(--shadow-md);
+      border-color: #CFC6B8;
     }
+
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 12px;
       margin-bottom: 14px;
     }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
     .badge {
       background: var(--pill-bg);
-      padding: 4px 12px;
+      color: var(--ink);
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
+      letter-spacing: 0.02em;
     }
+
+    .badge.studio {
+      background: var(--accent-soft);
+      color: #8E442A;
+    }
+
+    .neighborhood-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
     .price {
       font-size: 0.825rem;
       font-weight: 600;
       color: var(--accent);
+      text-align: right;
+      white-space: nowrap;
     }
+
     .card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      line-height: 1.15;
+      margin-bottom: 8px;
     }
-    .meta {
-      font-size: 0.825rem;
+
+    .card-meta {
+      font-size: 0.83rem;
       color: var(--muted);
       margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
     }
-    .bio {
-      font-size: 0.925rem;
-      color: var(--ink);
-      margin-bottom: 20px;
-    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 20px;
     }
+
     .tag {
       font-size: 0.75rem;
       border: 1px solid var(--border);
+      background: var(--bg);
       padding: 3px 10px;
       border-radius: 6px;
       color: var(--muted);
+      font-weight: 500;
     }
-    .card-btn {
-      display: block;
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .card-footer-arrow {
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover .card-footer-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Empty / Loading / Error State */
+    .state-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
       text-align: center;
+      color: var(--muted);
+    }
+
+    .state-box h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .state-box p {
+      max-width: 460px;
+      margin: 0 auto 18px;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.45);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .trust-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Slide-over Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 46, 37, 0.42);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition), visibility var(--transition);
+      z-index: 90;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(500px, 100vw);
+      height: 100dvh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      transform: translateX(100%);
+      transition: transform var(--transition);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    .drawer-kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .icon-close:hover {
+      background: var(--pill-bg);
+      border-color: var(--ink);
+    }
+
+    .drawer-body {
+      padding: 28px 24px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .drawer-title-block h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.15rem;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 10px 0 8px;
+    }
+
+    .drawer-price {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .drawer-bio {
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .detail-item-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .detail-item-value {
+      font-size: 0.88rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .drawer-section-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .drawer-footer {
+      padding: 18px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-cta {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 0.925rem;
+    }
+
+    .drawer-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Application Modal */
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 110;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition), visibility var(--transition);
+      pointer-events: none;
+    }
+
+    .modal-wrap.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: min(640px, 100%);
+      max-height: calc(100dvh - 40px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(12px) scale(0.985);
+      transition: transform var(--transition);
+    }
+
+    .modal-wrap.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .modal-header p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .req-star {
+      color: var(--accent);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       background: var(--bg);
       color: var(--ink);
-      border: 1px solid var(--ink);
-      padding: 10px;
+      font-size: 0.88rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .form-control:focus {
+      background: var(--surface);
+      border-color: var(--ink);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      text-decoration: none;
-      font-size: 0.875rem;
+      font-size: 0.84rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .consent-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--ink);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .form-error {
+      background: #FBECE8;
+      border: 1px solid #E8B9AC;
+      color: #8A341C;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .submission-fallback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .submission-fallback.visible {
+      display: flex;
+    }
+
+    .submission-fallback h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
       font-weight: 600;
     }
-    .card-btn:hover { background: var(--ink); color: var(--bg); }
-    .trust-note {
-      max-width: 1120px;
-      margin: 0 auto 48px;
-      padding: 0 24px;
-      font-size: 0.8rem;
+
+    .submission-fallback p {
+      font-size: 0.84rem;
       color: var(--muted);
+    }
+
+    .fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .copy-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2A6242;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: 18px 18px;
+      }
+
+      .nav-link {
+        display: none;
+      }
+
+      .hero {
+        padding: 36px 18px 22px;
+      }
+
+      main {
+        padding: 4px 18px 56px;
+      }
+
+      .filter-label {
+        min-width: 100%;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .drawer {
+        width: 100vw;
+        border-left: none;
+      }
+
+      .detail-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-wrap {
+        padding: 0;
+        align-items: flex-end;
+      }
+
+      .modal {
+        width: 100vw;
+        max-height: 94dvh;
+        border-radius: 18px 18px 0 0;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">Saptra <span>Discovery</span></div>
-    <a class="nav-cta" href="https://github.com/tironkavz-design/saptra-wellness" target="_blank">Open Source ↗</a>
+  <header class="site-header">
+    <div class="brand-group">
+      <a class="brand" href="./index.html">Saptra <span>Discovery</span></a>
+      <span class="brand-sub">discover.saptrawellness.com</span>
+    </div>
+    <div class="header-actions">
+      <a class="nav-link" href="https://github.com/tironkavz-design/saptra-wellness" target="_blank" rel="noopener noreferrer">Open Source ↗</a>
+      <button type="button" class="btn-primary" id="openApplyHeaderBtn">List Your Practice</button>
+    </div>
   </header>
 
-  <section class="hero">
+  <section class="hero" aria-label="Directory search and filters">
     <div class="eyebrow">Chennai Edition • Ancient Wisdom. Modern Energy.</div>
     <h1>Find your yoga teacher or studio in Chennai.</h1>
     <p class="subtitle">A curated, commission-free directory connecting practitioners with authentic teachers, heritage lineages, and mindful spaces across the city.</p>
 
-    <div class="tabs">
-      <button class="tab active" onclick="setType('All', this)">All Listings</button>
-      <button class="tab" onclick="setType('Teacher', this)">Teachers</button>
-      <button class="tab" onclick="setType('Studio', this)">Studios</button>
+    <div class="filter-panel">
+      <div class="search-row">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search by teacher, studio, neighborhood, style, language, or bio..."
+          aria-label="Search listings"
+        />
+        <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">×</button>
+      </div>
+
+      <div class="filter-groups">
+        <div class="filter-group" role="group" aria-label="Practice Type">
+          <span class="filter-label">Type</span>
+          <div class="pill-row" id="typeFilterRow"></div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Chennai Neighborhood">
+          <span class="filter-label">Neighborhood</span>
+          <div class="pill-row" id="neighborhoodFilterRow"></div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Practice Styles">
+          <span class="filter-label">Practice Styles</span>
+          <div class="pill-row" id="styleFilterRow"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="filters">
-      <input type="text" id="searchInput" placeholder="Search name or style..." oninput="render()" />
-      <select id="neighborhoodFilter" onchange="render()">
-        <option value="">All Neighborhoods</option>
-        <option value="Adyar">Adyar</option>
-        <option value="Alwarpet">Alwarpet</option>
-        <option value="Besant Nagar">Besant Nagar</option>
-        <option value="Anna Nagar">Anna Nagar</option>
-        <option value="Nungambakkam">Nungambakkam</option>
-        <option value="Mylapore">Mylapore</option>
-        <option value="OMR">OMR / ECR</option>
-      </select>
-      <select id="styleFilter" onchange="render()">
-        <option value="">All Yoga Styles</option>
-        <option value="Hatha">Hatha</option>
-        <option value="Ashtanga">Ashtanga</option>
-        <option value="Vinyasa">Vinyasa</option>
-        <option value="Yin">Yin & Restorative</option>
-        <option value="Pranayama">Pranayama & Meditation</option>
-      </select>
-      <select id="languageFilter" onchange="render()">
-        <option value="">Any Language</option>
-        <option value="Tamil">Tamil</option>
-        <option value="English">English</option>
-        <option value="Hindi">Hindi</option>
-      </select>
+    <div class="results-bar">
+      <div class="results-count" id="resultsCount">Loading directory…</div>
+      <button type="button" class="reset-link" id="resetFiltersBtn">Reset filters</button>
     </div>
   </section>
 
   <main>
-    <div id="listingsGrid" class="grid"></div>
+    <div id="listingsGrid" class="grid" aria-live="polite"></div>
   </main>
 
-  <div class="trust-note">
-    * All teacher qualifications and lineage details are self-reported and published with explicit practitioner consent. Built openly by Saptra Wellness.
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="trust-note">
+        All teacher qualifications, pricing, and lineage details are self-reported and published with explicit practitioner consent. Built openly with zero booking commissions by Saptra Wellness.
+      </p>
+      <div class="footer-actions">
+        <button type="button" class="btn-secondary" id="openApplyFooterBtn">List Your Practice</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Overlay -->
+  <div class="overlay" id="backdropOverlay" aria-hidden="true"></div>
+
+  <!-- Slide-Over Profile Drawer -->
+  <aside
+    class="drawer"
+    id="profileDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerName"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <span class="drawer-kicker" id="drawerKicker">Verified Practice</span>
+      <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Close profile drawer">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- List Your Practice Application Modal -->
+  <div
+    class="modal-wrap"
+    id="applyModalWrap"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="applyModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="applyModalTitle">List Your Practice</h2>
+          <p>Submit your Chennai yoga teacher or studio profile for review on Saptra Discovery.</p>
+        </div>
+        <button type="button" class="icon-close" id="closeApplyBtn" aria-label="Close application modal">×</button>
+      </div>
+
+      <form id="applyForm" class="modal-body" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="appType">Practice Type <span class="req-star">*</span></label>
+            <select id="appType" class="form-control" required>
+              <option value="">Select type…</option>
+              <option value="Teacher">Teacher</option>
+              <option value="Studio">Studio</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="appName">Name <span class="req-star">*</span></label>
+            <input type="text" id="appName" class="form-control" placeholder="e.g. Ananya Krishnan" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appNeighborhood">Chennai Neighborhood <span class="req-star">*</span></label>
+            <input type="text" id="appNeighborhood" class="form-control" placeholder="e.g. Adyar, Mylapore, Alwarpet" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appStyles">Primary Yoga Styles <span class="req-star">*</span></label>
+            <input type="text" id="appStyles" class="form-control" placeholder="e.g. Hatha, Pranayama, Vinyasa" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appFormat">Class Format <span class="req-star">*</span></label>
+            <input type="text" id="appFormat" class="form-control" placeholder="e.g. Studio Group, Private, Online" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appLanguages">Languages Spoken <span class="req-star">*</span></label>
+            <input type="text" id="appLanguages" class="form-control" placeholder="e.g. Tamil, English" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appPrice">Starting Price <span class="req-star">*</span></label>
+            <input type="text" id="appPrice" class="form-control" placeholder="e.g. Drop-in ₹600" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appContact">Contact Link / Email / Instagram <span class="req-star">*</span></label>
+            <input type="text" id="appContact" class="form-control" placeholder="e.g. https://instagram.com/..." required />
+          </div>
+
+          <div class="form-field full">
+            <label for="appBio">Short Bio <span class="req-star">*</span></label>
+            <textarea id="appBio" class="form-control" placeholder="Share your teaching lineage, training background, and focus areas..." required></textarea>
+          </div>
+        </div>
+
+        <label class="consent-row" for="appConsent">
+          <input type="checkbox" id="appConsent" required />
+          <span>I confirm I consent to Saptra Wellness publishing these details publicly</span>
+        </label>
+
+        <div class="form-error" id="applyError" role="alert"></div>
+
+        <div class="submission-fallback" id="submissionFallback">
+          <h3>Submission Ready</h3>
+          <p>Your email client should open a pre-filled draft to <strong>hello@saptrawellness.com</strong>. If no desktop mail app opened, copy the submission details below and send them manually.</p>
+          <div class="fallback-actions">
+            <button type="button" class="btn-primary" id="copySubmissionBtn">Copy Submission Details</button>
+            <a class="btn-secondary" id="retryMailtoLink" href="mailto:hello@saptrawellness.com">Open Email Draft</a>
+            <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+          </div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelApplyBtn">Cancel</button>
+        <button type="submit" form="applyForm" class="btn-primary" id="submitApplyBtn">Submit via Email</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    let allListings = [];
-    let activeType = 'All';
+    (function () {
+      'use strict';
 
-    function parseCSV(text) {
-      const lines = text.trim().split('\n');
-      const headers = lines[0].split(',');
-      return lines.slice(1).map(line => {
-        const values = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
-        const clean = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(v => v.replace(/^"|"$/g, '').trim());
-        let obj = {};
-        headers.forEach((h, i) => obj[h.trim()] = clean[i] || '');
-        return obj;
-      }).filter(item => item.consent_verified === 'true');
-    }
+      const CSV_HEADERS = [
+        'id',
+        'type',
+        'name',
+        'neighborhood',
+        'styles',
+        'format',
+        'languages',
+        'starting_price',
+        'bio',
+        'contact_link',
+        'consent_verified'
+      ];
 
-    function setType(type, btn) {
-      activeType = type;
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      render();
-    }
+      const state = {
+        allVerified: [],
+        type: 'All',
+        neighborhood: '',
+        style: '',
+        q: '',
+        lastFocusedEl: null,
+        lastSubmissionText: ''
+      };
 
-    function render() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const hood = document.getElementById('neighborhoodFilter').value;
-      const style = document.getElementById('styleFilter').value;
-      const lang = document.getElementById('languageFilter').value;
+      // DOM elements
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const typeFilterRow = document.getElementById('typeFilterRow');
+      const neighborhoodFilterRow = document.getElementById('neighborhoodFilterRow');
+      const styleFilterRow = document.getElementById('styleFilterRow');
+      const resultsCount = document.getElementById('resultsCount');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const listingsGrid = document.getElementById('listingsGrid');
 
-      const filtered = allListings.filter(item => {
-        if (activeType !== 'All' && item.type !== activeType) return false;
-        if (hood && !item.neighborhood.includes(hood)) return false;
-        if (style && !item.styles.includes(style)) return false;
-        if (lang && !item.languages.includes(lang)) return false;
-        if (q && !(item.name + ' ' + item.styles + ' ' + item.bio).toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const backdropOverlay = document.getElementById('backdropOverlay');
+      const profileDrawer = document.getElementById('profileDrawer');
+      const drawerKicker = document.getElementById('drawerKicker');
+      const drawerBody = document.getElementById('drawerBody');
+      const drawerFooter = document.getElementById('drawerFooter');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
 
-      const grid = document.getElementById('listingsGrid');
-      if (!filtered.length) {
-        grid.innerHTML = '<p style="color:var(--muted)">No matching teachers or studios found yet. Try clearing a filter.</p>';
-        return;
+      const applyModalWrap = document.getElementById('applyModalWrap');
+      const openApplyHeaderBtn = document.getElementById('openApplyHeaderBtn');
+      const openApplyFooterBtn = document.getElementById('openApplyFooterBtn');
+      const closeApplyBtn = document.getElementById('closeApplyBtn');
+      const cancelApplyBtn = document.getElementById('cancelApplyBtn');
+      const applyForm = document.getElementById('applyForm');
+      const applyError = document.getElementById('applyError');
+      const submissionFallback = document.getElementById('submissionFallback');
+      const copySubmissionBtn = document.getElementById('copySubmissionBtn');
+      const retryMailtoLink = document.getElementById('retryMailtoLink');
+      const copyStatus = document.getElementById('copyStatus');
+
+      /**
+       * RFC-4180 compliant CSV parser supporting quoted fields,
+       * escaped quotes (""), embedded commas, and embedded newlines.
+       */
+      function parseRFC4180CSV(rawText) {
+        if (!rawText) return [];
+        const text = rawText.charCodeAt(0) === 0xFEFF ? rawText.slice(1) : rawText;
+
+        const rows = [];
+        let currentRow = [];
+        let currentField = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"') {
+              if (next === '"') {
+                currentField += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              currentField += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              currentRow.push(currentField);
+              currentField = '';
+            } else if (ch === '\r') {
+              if (next === '\n') {
+                i++;
+              }
+              currentRow.push(currentField);
+              if (currentRow.some(cell => cell.trim() !== '')) {
+                rows.push(currentRow);
+              }
+              currentRow = [];
+              currentField = '';
+            } else if (ch === '\n') {
+              currentRow.push(currentField);
+              if (currentRow.some(cell => cell.trim() !== '')) {
+                rows.push(currentRow);
+              }
+              currentRow = [];
+              currentField = '';
+            } else {
+              currentField += ch;
+            }
+          }
+        }
+
+        if (currentField.length > 0 || currentRow.length > 0) {
+          currentRow.push(currentField);
+          if (currentRow.some(cell => cell.trim() !== '')) {
+            rows.push(currentRow);
+          }
+        }
+
+        if (rows.length < 2) return [];
+
+        const rawHeaders = rows[0].map(h => h.trim());
+        const headerIndexMap = {};
+        rawHeaders.forEach((header, idx) => {
+          headerIndexMap[header] = idx;
+        });
+
+        return rows.slice(1).map(row => {
+          const record = {};
+          CSV_HEADERS.forEach((expectedKey, fallbackIdx) => {
+            const idx = Object.prototype.hasOwnProperty.call(headerIndexMap, expectedKey)
+              ? headerIndexMap[expectedKey]
+              : fallbackIdx;
+            record[expectedKey] = (row[idx] !== undefined ? row[idx] : '').trim();
+          });
+          return record;
+        });
       }
 
-      grid.innerHTML = filtered.map(item => `
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="badge">${item.type} • ${item.neighborhood}</span>
-              <span class="price">${item.starting_price}</span>
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function splitStyles(stylesText) {
+        return String(stylesText || '')
+          .split(/[|,]/)
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      function uniqueSorted(values) {
+        const seen = new Map();
+        values.forEach(val => {
+          const clean = String(val || '').trim();
+          if (!clean) return;
+          const key = clean.toLowerCase();
+          if (!seen.has(key)) {
+            seen.set(key, clean);
+          }
+        });
+        return Array.from(seen.values()).sort((a, b) => a.localeCompare(b));
+      }
+
+      function normalizeTypeParam(val) {
+        const clean = String(val || '').trim().toLowerCase();
+        if (clean === 'teacher') return 'Teacher';
+        if (clean === 'studio') return 'Studio';
+        return 'All';
+      }
+
+      function initStateFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        state.type = normalizeTypeParam(params.get('type'));
+        state.neighborhood = (params.get('neighborhood') || '').trim();
+        state.style = (params.get('style') || '').trim();
+        state.q = (params.get('q') || '').trim();
+
+        searchInput.value = state.q;
+        clearSearchBtn.classList.toggle('visible', state.q.length > 0);
+      }
+
+      function syncUrl() {
+        const params = new URLSearchParams();
+        if (state.type && state.type !== 'All') params.set('type', state.type);
+        if (state.neighborhood) params.set('neighborhood', state.neighborhood);
+        if (state.style) params.set('style', state.style);
+        if (state.q.trim()) params.set('q', state.q.trim());
+
+        const qs = params.toString();
+        const nextUrl = qs
+          ? `${window.location.pathname}?${qs}${window.location.hash}`
+          : `${window.location.pathname}${window.location.hash}`;
+
+        try {
+          window.history.replaceState(null, '', nextUrl);
+        } catch (_) {
+          // Ignore replaceState restriction on strict file:// origins
+        }
+      }
+
+      function isAnyFilterActive() {
+        return (
+          state.type !== 'All' ||
+          state.neighborhood !== '' ||
+          state.style !== '' ||
+          state.q.trim() !== ''
+        );
+      }
+
+      function renderFilterControls() {
+        // Type pills
+        const types = ['All', 'Teacher', 'Studio'];
+        typeFilterRow.innerHTML = '';
+        types.forEach(typeVal => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (state.type === typeVal ? ' active' : '');
+          btn.textContent = typeVal;
+          btn.setAttribute('aria-pressed', String(state.type === typeVal));
+          btn.addEventListener('click', () => {
+            state.type = typeVal;
+            renderAll();
+          });
+          typeFilterRow.appendChild(btn);
+        });
+
+        // Neighborhood pills
+        const neighborhoods = uniqueSorted(state.allVerified.map(item => item.neighborhood));
+        neighborhoodFilterRow.innerHTML = '';
+        const allHoodBtn = document.createElement('button');
+        allHoodBtn.type = 'button';
+        allHoodBtn.className = 'filter-pill' + (state.neighborhood === '' ? ' active' : '');
+        allHoodBtn.textContent = 'All';
+        allHoodBtn.setAttribute('aria-pressed', String(state.neighborhood === ''));
+        allHoodBtn.addEventListener('click', () => {
+          state.neighborhood = '';
+          renderAll();
+        });
+        neighborhoodFilterRow.appendChild(allHoodBtn);
+
+        neighborhoods.forEach(hood => {
+          const isActive = state.neighborhood.toLowerCase() === hood.toLowerCase();
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (isActive ? ' active' : '');
+          btn.textContent = hood;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.addEventListener('click', () => {
+            state.neighborhood = isActive ? '' : hood;
+            renderAll();
+          });
+          neighborhoodFilterRow.appendChild(btn);
+        });
+
+        // Style pills
+        const allStyles = [];
+        state.allVerified.forEach(item => {
+          splitStyles(item.styles).forEach(s => allStyles.push(s));
+        });
+        const uniqueStyles = uniqueSorted(allStyles);
+
+        styleFilterRow.innerHTML = '';
+        const allStyleBtn = document.createElement('button');
+        allStyleBtn.type = 'button';
+        allStyleBtn.className = 'filter-pill' + (state.style === '' ? ' active' : '');
+        allStyleBtn.textContent = 'All';
+        allStyleBtn.setAttribute('aria-pressed', String(state.style === ''));
+        allStyleBtn.addEventListener('click', () => {
+          state.style = '';
+          renderAll();
+        });
+        styleFilterRow.appendChild(allStyleBtn);
+
+        uniqueStyles.forEach(styleVal => {
+          const isActive = state.style.toLowerCase() === styleVal.toLowerCase();
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (isActive ? ' active' : '');
+          btn.textContent = styleVal;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.addEventListener('click', () => {
+            state.style = isActive ? '' : styleVal;
+            renderAll();
+          });
+          styleFilterRow.appendChild(btn);
+        });
+      }
+
+      function getFilteredListings() {
+        const qLower = state.q.trim().toLowerCase();
+        const typeLower = state.type.toLowerCase();
+        const hoodLower = state.neighborhood.toLowerCase();
+        const styleLower = state.style.toLowerCase();
+
+        return state.allVerified.filter(item => {
+          if (state.type !== 'All' && item.type.toLowerCase() !== typeLower) {
+            return false;
+          }
+          if (hoodLower && item.neighborhood.toLowerCase() !== hoodLower) {
+            return false;
+          }
+          if (styleLower) {
+            const itemStyles = splitStyles(item.styles).map(s => s.toLowerCase());
+            if (!itemStyles.includes(styleLower)) return false;
+          }
+          if (qLower) {
+            const searchable = [
+              item.name,
+              item.neighborhood,
+              item.styles,
+              item.languages,
+              item.bio
+            ]
+              .join(' ')
+              .toLowerCase();
+            if (!searchable.includes(qLower)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderListings() {
+        const filtered = getFilteredListings();
+        const total = state.allVerified.length;
+        const activeFilter = isAnyFilterActive();
+
+        const plural = filtered.length === 1 ? 'practice' : 'practices';
+        resultsCount.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${total}</strong> verified ${plural}`;
+        resetFiltersBtn.classList.toggle('visible', activeFilter);
+
+        listingsGrid.innerHTML = '';
+
+        if (total === 0) {
+          listingsGrid.innerHTML = `
+            <div class="state-box">
+              <h3>No verified listings yet</h3>
+              <p>Our Chennai directory is growing. If you teach or run a studio, we invite you to apply for inclusion.</p>
+              <button type="button" class="btn-primary" id="emptyApplyBtn">List Your Practice</button>
             </div>
-            <h2>${item.name}</h2>
-            <div class="meta">${item.format} • ${item.languages}</div>
-            <p class="bio">${item.bio}</p>
-            <div class="tags">
-              ${item.styles.split(',').map(s => `<span class="tag">${s.trim()}</span>`).join('')}
+          `;
+          const emptyApplyBtn = document.getElementById('emptyApplyBtn');
+          if (emptyApplyBtn) {
+            emptyApplyBtn.addEventListener('click', () => openApplyModal(emptyApplyBtn));
+          }
+          return;
+        }
+
+        if (filtered.length === 0) {
+          listingsGrid.innerHTML = `
+            <div class="state-box">
+              <h3>No matching practices found</h3>
+              <p>Try broadening your search or clearing one of your active neighborhood or style filters.</p>
+              <button type="button" class="btn-secondary" id="emptyResetBtn">Reset all filters</button>
+            </div>
+          `;
+          const emptyResetBtn = document.getElementById('emptyResetBtn');
+          if (emptyResetBtn) {
+            emptyResetBtn.addEventListener('click', resetFilters);
+          }
+          return;
+        }
+
+        filtered.forEach(item => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `View profile for ${item.name}`);
+
+          const isStudio = item.type.toLowerCase() === 'studio';
+          const stylesMarkup = splitStyles(item.styles)
+            .map(styleTag => `<span class="tag">${escapeHtml(styleTag)}</span>`)
+            .join('');
+
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <div class="badge-group">
+                  <span class="badge ${isStudio ? 'studio' : ''}">${escapeHtml(item.type || 'Practice')}</span>
+                  ${item.neighborhood ? `<span class="neighborhood-label">${escapeHtml(item.neighborhood)}</span>` : ''}
+                </div>
+                ${item.starting_price ? `<span class="price">${escapeHtml(item.starting_price)}</span>` : ''}
+              </div>
+              <h2>${escapeHtml(item.name)}</h2>
+              <div class="card-meta">
+                ${item.format ? `<span>${escapeHtml(item.format)}</span>` : ''}
+                ${item.format && item.languages ? '<span>•</span>' : ''}
+                ${item.languages ? `<span>${escapeHtml(item.languages)}</span>` : ''}
+              </div>
+              ${stylesMarkup ? `<div class="tags">${stylesMarkup}</div>` : ''}
+            </div>
+            <div class="card-footer">
+              <span>View full profile</span>
+              <span class="card-footer-arrow" aria-hidden="true">→</span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openDrawer(item, card));
+          card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openDrawer(item, card);
+            }
+          });
+
+          listingsGrid.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        syncUrl();
+        renderFilterControls();
+        renderListings();
+      }
+
+      function resetFilters() {
+        state.type = 'All';
+        state.neighborhood = '';
+        state.style = '';
+        state.q = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('visible');
+        renderAll();
+      }
+
+      // Build safe contact CTA config for drawer
+      function buildDrawerCta(item) {
+        const raw = (item.contact_link || '').trim();
+        const fallbackSubject = `Inquiry about ${item.name} — Saptra Discovery`;
+        const fallbackBody = [
+          'Hi Saptra Wellness team,',
+          '',
+          `I would like to connect with ${item.name} (${item.type || 'Practice'}, ${item.neighborhood || 'Chennai'}) listed on Saptra Discovery.`,
+          '',
+          'My Name:',
+          'Preferred Days / Format:',
+          'Questions:'
+        ].join('\n');
+        const fallbackHref = `mailto:hello@saptrawellness.com?subject=${encodeURIComponent(fallbackSubject)}&body=${encodeURIComponent(fallbackBody)}`;
+
+        if (!raw) {
+          return {
+            href: fallbackHref,
+            label: 'Inquire via Saptra Wellness',
+            external: false,
+            note: 'Direct link unavailable — sends an inquiry to hello@saptrawellness.com.'
+          };
+        }
+
+        if (/^https?:\/\//i.test(raw)) {
+          return {
+            href: raw,
+            label: 'Connect Directly ↗',
+            external: true,
+            note: 'Opens their external contact page in a new tab.'
+          };
+        }
+
+        if (/^(mailto:|tel:)/i.test(raw)) {
+          return {
+            href: raw,
+            label: 'Connect Directly',
+            external: false,
+            note: 'Opens your email or phone app.'
+          };
+        }
+
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) {
+          return {
+            href: `mailto:${raw}`,
+            label: 'Email Directly',
+            external: false,
+            note: `Sends an email to ${raw}.`
+          };
+        }
+
+        if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(raw)) {
+          return {
+            href: `https://${raw}`,
+            label: 'Connect Directly ↗',
+            external: true,
+            note: 'Opens their external contact page in a new tab.'
+          };
+        }
+
+        return {
+          href: fallbackHref,
+          label: 'Inquire via Saptra Wellness',
+          external: false,
+          note: `Contact info provided: ${raw}`
+        };
+      }
+
+      function updateBodyLock() {
+        const drawerOpen = profileDrawer.classList.contains('open');
+        const modalOpen = applyModalWrap.classList.contains('open');
+        document.body.classList.toggle('scroll-locked', drawerOpen || modalOpen);
+        backdropOverlay.classList.toggle('open', drawerOpen || modalOpen);
+        backdropOverlay.setAttribute('aria-hidden', String(!(drawerOpen || modalOpen)));
+      }
+
+      function openDrawer(item, triggerEl) {
+        if (applyModalWrap.classList.contains('open')) {
+          closeApplyModal(false);
+        }
+        state.lastFocusedEl = triggerEl || document.activeElement;
+
+        const isStudio = item.type.toLowerCase() === 'studio';
+        drawerKicker.textContent = `${item.type || 'Practice'} • ${item.neighborhood || 'Chennai'}`;
+
+        const styleTags = splitStyles(item.styles)
+          .map(s => `<span class="tag">${escapeHtml(s)}</span>`)
+          .join('');
+
+        drawerBody.innerHTML = `
+          <div class="drawer-title-block">
+            <span class="badge ${isStudio ? 'studio' : ''}">${escapeHtml(item.type || 'Practice')}</span>
+            <h2 id="drawerName">${escapeHtml(item.name)}</h2>
+            ${item.starting_price ? `<div class="drawer-price">${escapeHtml(item.starting_price)}</div>` : ''}
+          </div>
+
+          ${item.bio ? `<p class="drawer-bio">${escapeHtml(item.bio)}</p>` : ''}
+
+          <div class="detail-grid">
+            <div>
+              <div class="detail-item-label">Neighborhood</div>
+              <div class="detail-item-value">${escapeHtml(item.neighborhood || 'Chennai')}</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Practice Type</div>
+              <div class="detail-item-value">${escapeHtml(item.type || '—')}</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Class Format</div>
+              <div class="detail-item-value">${escapeHtml(item.format || '—')}</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Languages Spoken</div>
+              <div class="detail-item-value">${escapeHtml(item.languages || '—')}</div>
             </div>
           </div>
-          <a class="card-btn" href="${item.contact_link}" target="_blank">Connect Directly ↗</a>
-        </article>
-      `).join('');
-    }
 
-    fetch('data/listings.csv')
-      .then(res => res.text())
-      .then(csv => {
-        allListings = parseCSV(csv);
-        render();
+          ${
+            styleTags
+              ? `<div>
+                  <div class="drawer-section-title">Practice Styles</div>
+                  <div class="tags">${styleTags}</div>
+                </div>`
+              : ''
+          }
+        `;
+
+        const cta = buildDrawerCta(item);
+        const targetAttrs = cta.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+        drawerFooter.innerHTML = `
+          <a class="btn-primary drawer-cta" href="${escapeHtml(cta.href)}"${targetAttrs}>${escapeHtml(cta.label)}</a>
+          <p class="drawer-note">${escapeHtml(cta.note)}</p>
+        `;
+
+        profileDrawer.classList.add('open');
+        profileDrawer.setAttribute('aria-hidden', 'false');
+        updateBodyLock();
+        closeDrawerBtn.focus();
+      }
+
+      function closeDrawer(restoreFocus = true) {
+        if (!profileDrawer.classList.contains('open')) return;
+        profileDrawer.classList.remove('open');
+        profileDrawer.setAttribute('aria-hidden', 'true');
+        updateBodyLock();
+        if (restoreFocus && state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          state.lastFocusedEl.focus();
+        }
+      }
+
+      function openApplyModal(triggerEl) {
+        if (profileDrawer.classList.contains('open')) {
+          closeDrawer(false);
+        }
+        state.lastFocusedEl = triggerEl || document.activeElement;
+        applyError.classList.remove('visible');
+        applyError.textContent = '';
+        copyStatus.textContent = '';
+        applyModalWrap.classList.add('open');
+        applyModalWrap.setAttribute('aria-hidden', 'false');
+        updateBodyLock();
+        document.getElementById('appType').focus();
+      }
+
+      function closeApplyModal(restoreFocus = true) {
+        if (!applyModalWrap.classList.contains('open')) return;
+        applyModalWrap.classList.remove('open');
+        applyModalWrap.setAttribute('aria-hidden', 'true');
+        updateBodyLock();
+        if (restoreFocus && state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          state.lastFocusedEl.focus();
+        }
+      }
+
+      function handleApplySubmit(event) {
+        event.preventDefault();
+        applyError.classList.remove('visible');
+        applyError.textContent = '';
+        copyStatus.textContent = '';
+
+        const fields = [
+          { id: 'appType', label: 'Practice Type' },
+          { id: 'appName', label: 'Name' },
+          { id: 'appNeighborhood', label: 'Chennai Neighborhood' },
+          { id: 'appStyles', label: 'Primary Yoga Styles' },
+          { id: 'appFormat', label: 'Class Format' },
+          { id: 'appLanguages', label: 'Languages Spoken' },
+          { id: 'appPrice', label: 'Starting Price' },
+          { id: 'appContact', label: 'Contact Link / Email / Instagram' },
+          { id: 'appBio', label: 'Short Bio' }
+        ];
+
+        const values = {};
+        for (const field of fields) {
+          const el = document.getElementById(field.id);
+          const val = el.value.trim();
+          if (!val) {
+            applyError.textContent = `Please complete the "${field.label}" field before submitting.`;
+            applyError.classList.add('visible');
+            el.focus();
+            return;
+          }
+          values[field.id] = val;
+        }
+
+        const consentBox = document.getElementById('appConsent');
+        if (!consentBox.checked) {
+          applyError.textContent = 'Please confirm your public listing consent before submitting.';
+          applyError.classList.add('visible');
+          consentBox.focus();
+          return;
+        }
+
+        const subject = `[Saptra Discovery] New Practice Listing: ${values.appName} (${values.appType} — ${values.appNeighborhood})`;
+        const bodyLines = [
+          'Saptra Discovery — Chennai Practice Listing Submission',
+          '------------------------------------------------------',
+          `Practice Type: ${values.appType}`,
+          `Name: ${values.appName}`,
+          `Chennai Neighborhood: ${values.appNeighborhood}`,
+          `Primary Yoga Styles: ${values.appStyles}`,
+          `Class Format: ${values.appFormat}`,
+          `Languages Spoken: ${values.appLanguages}`,
+          `Starting Price: ${values.appPrice}`,
+          `Contact Link / Email / Instagram: ${values.appContact}`,
+          '',
+          'Short Bio:',
+          values.appBio,
+          '',
+          'Consent Confirmation:',
+          '[x] I confirm I consent to Saptra Wellness publishing these details publicly'
+        ];
+        const bodyText = bodyLines.join('\n');
+
+        state.lastSubmissionText = [
+          'To: hello@saptrawellness.com',
+          `Subject: ${subject}`,
+          '',
+          bodyText
+        ].join('\n');
+
+        const mailtoHref = `mailto:hello@saptrawellness.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+        retryMailtoLink.href = mailtoHref;
+        submissionFallback.classList.add('visible');
+
+        const tempLink = document.createElement('a');
+        tempLink.href = mailtoHref;
+        tempLink.style.display = 'none';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+      }
+
+      async function copySubmissionDetails() {
+        if (!state.lastSubmissionText) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(state.lastSubmissionText);
+          } else {
+            const area = document.createElement('textarea');
+            area.value = state.lastSubmissionText;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            document.body.removeChild(area);
+          }
+          copyStatus.textContent = 'Copied to clipboard!';
+        } catch (_) {
+          copyStatus.textContent = 'Copy blocked — please use Open Email Draft.';
+        }
+      }
+
+      // Event Listeners
+      searchInput.addEventListener('input', () => {
+        state.q = searchInput.value;
+        clearSearchBtn.classList.toggle('visible', state.q.length > 0);
+        renderAll();
       });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.q = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('visible');
+        searchInput.focus();
+        renderAll();
+      });
+
+      resetFiltersBtn.addEventListener('click', resetFilters);
+
+      closeDrawerBtn.addEventListener('click', () => closeDrawer(true));
+      openApplyHeaderBtn.addEventListener('click', () => openApplyModal(openApplyHeaderBtn));
+      openApplyFooterBtn.addEventListener('click', () => openApplyModal(openApplyFooterBtn));
+      closeApplyBtn.addEventListener('click', () => closeApplyModal(true));
+      cancelApplyBtn.addEventListener('click', () => closeApplyModal(true));
+      applyForm.addEventListener('submit', handleApplySubmit);
+      copySubmissionBtn.addEventListener('click', copySubmissionDetails);
+
+      backdropOverlay.addEventListener('click', () => {
+        if (profileDrawer.classList.contains('open')) closeDrawer(true);
+        if (applyModalWrap.classList.contains('open')) closeApplyModal(true);
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          if (applyModalWrap.classList.contains('open')) {
+            closeApplyModal(true);
+          } else if (profileDrawer.classList.contains('open')) {
+            closeDrawer(true);
+          }
+        }
+      });
+
+      // Boot: fetch ./data/listings.csv with cache-busting query param
+      async function init() {
+        initStateFromUrl();
+        try {
+          const response = await fetch(`./data/listings.csv?v=${Date.now()}`, {
+            cache: 'no-store'
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const csvText = await response.text();
+          const parsedRows = parseRFC4180CSV(csvText);
+          state.allVerified = parsedRows.filter(
+            row => (row.consent_verified || '').trim().toLowerCase() === 'true'
+          );
+          renderAll();
+        } catch (err) {
+          resultsCount.textContent = 'Directory unavailable';
+          listingsGrid.innerHTML = `
+            <div class="state-box">
+              <h3>Could not load listings</h3>
+              <p>Unable to fetch <code>./data/listings.csv</code> (${escapeHtml(err.message)}). If you are previewing locally, serve this folder over HTTP rather than opening via <code>file://</code>.</p>
+            </div>
+          `;
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>
