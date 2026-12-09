@@ -24,9 +24,10 @@
       --radius-lg: 18px;
       --radius-md: 12px;
       --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1120px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -34,9 +35,11 @@
 
     html {
       scroll-behavior: smooth;
+      width: 100%;
     }
 
     body {
+      width: 100%;
       background: var(--bg);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -45,6 +48,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      align-items: center;
     }
 
     body.scroll-locked {
@@ -72,12 +76,23 @@
       outline-offset: 2px;
     }
 
+    /* Centered Layout Containers */
+    .site-header,
+    .hero,
+    main,
+    .footer-inner {
+      width: 100%;
+      max-width: var(--container);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
     /* Header */
     .site-header {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 24px;
+      padding-top: 24px;
+      padding-bottom: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -93,7 +108,7 @@
 
     .brand {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1.1;
@@ -117,7 +132,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
 
     .nav-link {
@@ -177,12 +192,10 @@
       background: var(--pill-bg);
     }
 
-    /* Hero & Filter Panel */
+    /* Hero & Compact Filter Bar */
     .hero {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 52px 24px 28px;
+      padding-top: 48px;
+      padding-bottom: 20px;
     }
 
     .eyebrow {
@@ -191,39 +204,39 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 5vw, 3.75rem);
+      font-size: clamp(2.4rem, 4.8vw, 3.65rem);
       font-weight: 500;
       line-height: 1.08;
-      max-width: 700px;
-      margin-bottom: 16px;
+      max-width: 720px;
+      margin-bottom: 14px;
       letter-spacing: -0.015em;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 1.04rem;
-      max-width: 580px;
-      margin-bottom: 32px;
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 28px;
     }
 
-    .filter-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
+    .filter-toolbar {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .search-row {
+    .search-box {
       position: relative;
+      flex: 1 1 280px;
+      min-width: 240px;
       display: flex;
       align-items: center;
     }
@@ -231,42 +244,42 @@
     .search-icon {
       position: absolute;
       left: 14px;
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       color: var(--muted);
       pointer-events: none;
     }
 
     .search-input {
       width: 100%;
-      padding: 12px 40px 12px 42px;
+      padding: 10px 36px 10px 40px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      font-size: 0.925rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
       color: var(--ink);
-      background: var(--bg);
-      transition: border-color var(--transition), background var(--transition);
+      background: var(--surface);
+      transition: border-color var(--transition), box-shadow var(--transition);
     }
 
     .search-input:focus {
-      background: var(--surface);
       border-color: var(--ink);
+      box-shadow: var(--shadow-sm);
     }
 
     .search-clear {
       position: absolute;
-      right: 10px;
+      right: 8px;
       background: transparent;
       border: none;
       color: var(--muted);
       cursor: pointer;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       line-height: 1;
     }
 
@@ -279,46 +292,23 @@
       color: var(--ink);
     }
 
-    .filter-groups {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
+    .type-pills {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .filter-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      min-width: 112px;
-      padding-right: 6px;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex: 1;
+      gap: 6px;
     }
 
     .filter-pill {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 0.825rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--muted);
       cursor: pointer;
       transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .filter-pill:hover {
@@ -332,14 +322,43 @@
       border-color: var(--ink);
     }
 
+    .filter-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235C6B61' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 36px 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+
+    .filter-select:hover,
+    .filter-select:focus {
+      border-color: var(--ink);
+    }
+
+    .filter-select.has-value {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F7F4EF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
     .results-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      padding-top: 20px;
-      font-size: 0.86rem;
+      padding-top: 16px;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
@@ -352,7 +371,7 @@
       background: none;
       border: none;
       color: var(--accent);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
@@ -371,10 +390,8 @@
 
     /* Main Grid */
     main {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 4px 24px 72px;
+      padding-top: 8px;
+      padding-bottom: 72px;
       flex: 1;
     }
 
@@ -527,15 +544,15 @@
 
     /* Footer */
     .site-footer {
+      width: 100%;
       border-top: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.45);
       margin-top: auto;
     }
 
     .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 32px 24px 40px;
+      padding-top: 32px;
+      padding-bottom: 40px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -920,8 +937,17 @@
     }
 
     @media (max-width: 640px) {
+      .site-header,
+      .hero,
+      main,
+      .footer-inner {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
       .site-header {
-        padding: 18px 18px;
+        padding-top: 18px;
+        padding-bottom: 18px;
       }
 
       .nav-link {
@@ -929,15 +955,16 @@
       }
 
       .hero {
-        padding: 36px 18px 22px;
+        padding-top: 36px;
+        padding-bottom: 18px;
       }
 
       main {
-        padding: 4px 18px 56px;
+        padding-bottom: 56px;
       }
 
-      .filter-label {
-        min-width: 100%;
+      .filter-select {
+        flex: 1 1 calc(50% - 5px);
       }
 
       .grid {
@@ -984,8 +1011,8 @@
     <h1>Find your yoga teacher or studio in Chennai.</h1>
     <p class="subtitle">A curated, commission-free directory connecting practitioners with authentic teachers, heritage lineages, and mindful spaces across the city.</p>
 
-    <div class="filter-panel">
-      <div class="search-row">
+    <div class="filter-toolbar">
+      <div class="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
@@ -994,28 +1021,21 @@
           type="text"
           id="searchInput"
           class="search-input"
-          placeholder="Search by teacher, studio, neighborhood, style, language, or bio..."
+          placeholder="Search teacher, studio, style, or bio..."
           aria-label="Search listings"
         />
         <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">×</button>
       </div>
 
-      <div class="filter-groups">
-        <div class="filter-group" role="group" aria-label="Practice Type">
-          <span class="filter-label">Type</span>
-          <div class="pill-row" id="typeFilterRow"></div>
-        </div>
+      <div class="type-pills" id="typeFilterRow" role="group" aria-label="Practice Type"></div>
 
-        <div class="filter-group" role="group" aria-label="Chennai Neighborhood">
-          <span class="filter-label">Neighborhood</span>
-          <div class="pill-row" id="neighborhoodFilterRow"></div>
-        </div>
+      <select id="neighborhoodSelect" class="filter-select" aria-label="Filter by Chennai neighborhood">
+        <option value="">All Neighborhoods</option>
+      </select>
 
-        <div class="filter-group" role="group" aria-label="Practice Styles">
-          <span class="filter-label">Practice Styles</span>
-          <div class="pill-row" id="styleFilterRow"></div>
-        </div>
-      </div>
+      <select id="styleSelect" class="filter-select" aria-label="Filter by yoga style">
+        <option value="">All Styles</option>
+      </select>
     </div>
 
     <div class="results-bar">
@@ -1182,12 +1202,11 @@
         lastSubmissionText: ''
       };
 
-      // DOM elements
       const searchInput = document.getElementById('searchInput');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
       const typeFilterRow = document.getElementById('typeFilterRow');
-      const neighborhoodFilterRow = document.getElementById('neighborhoodFilterRow');
-      const styleFilterRow = document.getElementById('styleFilterRow');
+      const neighborhoodSelect = document.getElementById('neighborhoodSelect');
+      const styleSelect = document.getElementById('styleSelect');
       const resultsCount = document.getElementById('resultsCount');
       const resetFiltersBtn = document.getElementById('resetFiltersBtn');
       const listingsGrid = document.getElementById('listingsGrid');
@@ -1211,10 +1230,6 @@
       const retryMailtoLink = document.getElementById('retryMailtoLink');
       const copyStatus = document.getElementById('copyStatus');
 
-      /**
-       * RFC-4180 compliant CSV parser supporting quoted fields,
-       * escaped quotes (""), embedded commas, and embedded newlines.
-       */
       function parseRFC4180CSV(rawText) {
         if (!rawText) return [];
         const text = rawText.charCodeAt(0) === 0xFEFF ? rawText.slice(1) : rawText;
@@ -1356,9 +1371,7 @@
 
         try {
           window.history.replaceState(null, '', nextUrl);
-        } catch (_) {
-          // Ignore replaceState restriction on strict file:// origins
-        }
+        } catch (_) {}
       }
 
       function isAnyFilterActive() {
@@ -1371,7 +1384,6 @@
       }
 
       function renderFilterControls() {
-        // Type pills
         const types = ['All', 'Teacher', 'Studio'];
         typeFilterRow.innerHTML = '';
         types.forEach(typeVal => {
@@ -1387,66 +1399,39 @@
           typeFilterRow.appendChild(btn);
         });
 
-        // Neighborhood pills
         const neighborhoods = uniqueSorted(state.allVerified.map(item => item.neighborhood));
-        neighborhoodFilterRow.innerHTML = '';
-        const allHoodBtn = document.createElement('button');
-        allHoodBtn.type = 'button';
-        allHoodBtn.className = 'filter-pill' + (state.neighborhood === '' ? ' active' : '');
-        allHoodBtn.textContent = 'All';
-        allHoodBtn.setAttribute('aria-pressed', String(state.neighborhood === ''));
-        allHoodBtn.addEventListener('click', () => {
-          state.neighborhood = '';
-          renderAll();
-        });
-        neighborhoodFilterRow.appendChild(allHoodBtn);
-
+        neighborhoodSelect.innerHTML = '<option value="">All Neighborhoods</option>';
+        let matchedHood = '';
         neighborhoods.forEach(hood => {
-          const isActive = state.neighborhood.toLowerCase() === hood.toLowerCase();
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'filter-pill' + (isActive ? ' active' : '');
-          btn.textContent = hood;
-          btn.setAttribute('aria-pressed', String(isActive));
-          btn.addEventListener('click', () => {
-            state.neighborhood = isActive ? '' : hood;
-            renderAll();
-          });
-          neighborhoodFilterRow.appendChild(btn);
+          const opt = document.createElement('option');
+          opt.value = hood;
+          opt.textContent = hood;
+          if (state.neighborhood.toLowerCase() === hood.toLowerCase()) {
+            matchedHood = hood;
+          }
+          neighborhoodSelect.appendChild(opt);
         });
+        neighborhoodSelect.value = matchedHood;
+        neighborhoodSelect.classList.toggle('has-value', Boolean(matchedHood));
 
-        // Style pills
         const allStyles = [];
         state.allVerified.forEach(item => {
           splitStyles(item.styles).forEach(s => allStyles.push(s));
         });
         const uniqueStyles = uniqueSorted(allStyles);
-
-        styleFilterRow.innerHTML = '';
-        const allStyleBtn = document.createElement('button');
-        allStyleBtn.type = 'button';
-        allStyleBtn.className = 'filter-pill' + (state.style === '' ? ' active' : '');
-        allStyleBtn.textContent = 'All';
-        allStyleBtn.setAttribute('aria-pressed', String(state.style === ''));
-        allStyleBtn.addEventListener('click', () => {
-          state.style = '';
-          renderAll();
-        });
-        styleFilterRow.appendChild(allStyleBtn);
-
+        styleSelect.innerHTML = '<option value="">All Styles</option>';
+        let matchedStyle = '';
         uniqueStyles.forEach(styleVal => {
-          const isActive = state.style.toLowerCase() === styleVal.toLowerCase();
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'filter-pill' + (isActive ? ' active' : '');
-          btn.textContent = styleVal;
-          btn.setAttribute('aria-pressed', String(isActive));
-          btn.addEventListener('click', () => {
-            state.style = isActive ? '' : styleVal;
-            renderAll();
-          });
-          styleFilterRow.appendChild(btn);
+          const opt = document.createElement('option');
+          opt.value = styleVal;
+          opt.textContent = styleVal;
+          if (state.style.toLowerCase() === styleVal.toLowerCase()) {
+            matchedStyle = styleVal;
+          }
+          styleSelect.appendChild(opt);
         });
+        styleSelect.value = matchedStyle;
+        styleSelect.classList.toggle('has-value', Boolean(matchedStyle));
       }
 
       function getFilteredListings() {
@@ -1586,7 +1571,6 @@
         renderAll();
       }
 
-      // Build safe contact CTA config for drawer
       function buildDrawerCta(item) {
         const raw = (item.contact_link || '').trim();
         const fallbackSubject = `Inquiry about ${item.name} — Saptra Discovery`;
@@ -1861,7 +1845,6 @@
         }
       }
 
-      // Event Listeners
       searchInput.addEventListener('input', () => {
         state.q = searchInput.value;
         clearSearchBtn.classList.toggle('visible', state.q.length > 0);
@@ -1873,6 +1856,16 @@
         searchInput.value = '';
         clearSearchBtn.classList.remove('visible');
         searchInput.focus();
+        renderAll();
+      });
+
+      neighborhoodSelect.addEventListener('change', () => {
+        state.neighborhood = neighborhoodSelect.value;
+        renderAll();
+      });
+
+      styleSelect.addEventListener('change', () => {
+        state.style = styleSelect.value;
         renderAll();
       });
 
@@ -1901,7 +1894,6 @@
         }
       });
 
-      // Boot: fetch ./data/listings.csv with cache-busting query param
       async function init() {
         initStateFromUrl();
         try {
