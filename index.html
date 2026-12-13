@@ -972,3 +972,2071 @@
 
     /* Modals */
     .modal-wrap {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 110;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition), visibility var(--transition);
+      pointer-events: none;
+    }
+
+    .modal-wrap.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: min(650px, 100%);
+      max-height: calc(100dvh - 40px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(12px) scale(0.985);
+      transition: transform var(--transition);
+    }
+
+    .modal.modal-compact {
+      width: min(540px, 100%);
+    }
+
+    .modal-wrap.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .modal-header p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Segmented Toggle */
+    .segmented-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .segment-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .segment-btn:hover {
+      color: var(--ink);
+    }
+
+    .segment-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-section-heading span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .privacy-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #8E442A;
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .req-star {
+      color: var(--accent);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.88rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .form-control:focus {
+      background: var(--surface);
+      border-color: var(--ink);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .consent-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--ink);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .form-error {
+      background: #FBECE8;
+      border: 1px solid #E8B9AC;
+      color: #8A341C;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .submission-fallback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .submission-fallback.visible {
+      display: flex;
+    }
+
+    .submission-fallback h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .submission-fallback p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .copy-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2A6242;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: 18px 18px;
+      }
+
+      .nav-link {
+        display: none;
+      }
+
+      .hero {
+        padding: 36px 18px 22px;
+      }
+
+      main {
+        padding: 4px 18px 56px;
+      }
+
+      .filter-label {
+        min-width: 100%;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .drawer {
+        width: 100vw;
+        border-left: none;
+      }
+
+      .detail-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-wrap {
+        padding: 0;
+        align-items: flex-end;
+      }
+
+      .modal,
+      .modal.modal-compact {
+        width: 100vw;
+        max-height: 94dvh;
+        border-radius: 18px 18px 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-group">
+      <a class="brand" href="./index.html">Saptra <span>Discovery</span></a>
+      <span class="brand-sub">discover.saptrawellness.com</span>
+    </div>
+    <div class="header-actions">
+      <a class="nav-link" href="https://github.com/tironkavz-design/saptra-wellness" target="_blank" rel="noopener noreferrer">Open Source ↗</a>
+      <button type="button" class="btn-primary" id="openApplyHeaderBtn">List Your Practice</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Directory search and filters">
+    <div class="eyebrow">Chennai Edition • Ancient Wisdom. Modern Energy.</div>
+    <h1>Find your yoga teacher or studio in Chennai.</h1>
+    <p class="subtitle">A curated, commission-free directory connecting practitioners with authentic teachers, heritage lineages, and mindful spaces across the city.</p>
+    <div class="hero-concierge-row">
+      <button type="button" class="hero-concierge-link" id="openMatchHeroBtn">Looking for guidance? Request a personal teacher or studio match →</button>
+    </div>
+
+    <div class="filter-panel">
+      <div class="search-row">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search by teacher, studio, neighborhood, style, language, or bio..."
+          aria-label="Search listings"
+        />
+        <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">×</button>
+      </div>
+
+      <div class="filter-groups">
+        <div class="filter-group" role="group" aria-label="Practice Type">
+          <span class="filter-label">Type</span>
+          <div class="pill-row" id="typeFilterRow"></div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Chennai Neighborhood">
+          <span class="filter-label">Neighborhood</span>
+          <div class="pill-row" id="neighborhoodFilterRow"></div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Practice Styles">
+          <span class="filter-label">Practice Styles</span>
+          <div class="pill-row" id="styleFilterRow"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <div class="results-count" id="resultsCount">Loading directory…</div>
+      <div class="results-actions">
+        <button type="button" class="shortlist-filter-btn" id="shortlistToggleBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="shortlistBtnLabel">Saved (0)</span>
+        </button>
+        <button type="button" class="reset-link" id="resetFiltersBtn">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div id="listingsGrid" class="grid" aria-live="polite"></div>
+
+    <section class="nearby-section" id="nearbySection" aria-labelledby="nearbyHeading">
+      <div class="nearby-header">
+        <div class="nearby-kicker">Adjacent Chennai Localities</div>
+        <h2 id="nearbyHeading">Nearby Chennai Practices</h2>
+        <p class="nearby-sub" id="nearbySub"></p>
+      </div>
+      <div id="nearbyGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="trust-note">
+        All teacher qualifications, pricing, and lineage details are self-reported and published with explicit practitioner consent. Built openly with zero booking commissions by Saptra Wellness.
+      </p>
+      <div class="footer-actions">
+        <button type="button" class="btn-secondary" id="openApplyFooterBtn">List Your Practice</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Overlay -->
+  <div class="overlay" id="backdropOverlay" aria-hidden="true"></div>
+
+  <!-- Slide-Over Profile Drawer -->
+  <aside
+    class="drawer"
+    id="profileDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerName"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <span class="drawer-kicker" id="drawerKicker">Verified Practice</span>
+      <div class="drawer-header-actions">
+        <button type="button" class="bookmark-btn" id="drawerBookmarkBtn" aria-label="Save to shortlist" aria-pressed="false" title="Save to shortlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Close profile drawer">×</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- List Your Practice Onboarding Modal -->
+  <div
+    class="modal-wrap"
+    id="applyModalWrap"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="applyModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="applyModalTitle">List Your Practice</h2>
+          <p>Submit your Chennai yoga teacher or studio profile for review on Saptra Discovery.</p>
+        </div>
+        <button type="button" class="icon-close" id="closeApplyBtn" aria-label="Close application modal">×</button>
+      </div>
+
+      <form id="applyForm" class="modal-body" novalidate>
+        <div class="segmented-toggle" role="radiogroup" aria-label="Practice Type">
+          <button type="button" class="segment-btn active" id="toggleTeacherBtn" role="radio" aria-checked="true" data-type="Teacher">Teacher</button>
+          <button type="button" class="segment-btn" id="toggleStudioBtn" role="radio" aria-checked="false" data-type="Studio">Studio</button>
+        </div>
+        <input type="hidden" id="appType" value="Teacher" />
+
+        <div class="form-section-heading">
+          <span>Public Directory Profile</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="appName" id="appNameLabel">Full Name <span class="req-star">*</span></label>
+            <input type="text" id="appName" class="form-control" placeholder="e.g., Ananya Krishnan" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appNeighborhood" id="appNeighborhoodLabel">Chennai Neighborhood <span class="req-star">*</span></label>
+            <input type="text" id="appNeighborhood" class="form-control" placeholder="Chennai Neighborhood, e.g., Adyar" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appPincode">Chennai Pincode <span class="req-star">*</span></label>
+            <input type="text" id="appPincode" class="form-control" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="e.g., 600020 or 600087" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appStyles">Primary Yoga Styles <span class="req-star">*</span></label>
+            <input type="text" id="appStyles" class="form-control" placeholder="e.g., Hatha, Pranayama, Vinyasa" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appFormat">Class Format <span class="req-star">*</span></label>
+            <input type="text" id="appFormat" class="form-control" placeholder="e.g., Studio Group, Private, Online" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appLanguages">Languages Spoken <span class="req-star">*</span></label>
+            <input type="text" id="appLanguages" class="form-control" placeholder="e.g., Tamil, English" required />
+          </div>
+
+          <div class="form-field">
+            <label for="appPrice" id="appPriceLabel">Starting Price <span class="req-star">*</span></label>
+            <input type="text" id="appPrice" class="form-control" placeholder="e.g., Drop-in ₹600" required />
+          </div>
+
+          <div class="form-field full">
+            <label for="appContact" id="appContactLabel">Public Student Contact Link <span class="req-star">*</span></label>
+            <input type="text" id="appContact" class="form-control" placeholder="Instagram URL, Website, or public wa.me link" required />
+          </div>
+
+          <div class="form-field full">
+            <label for="appBio" id="appBioLabel">Bio <span class="req-star">*</span></label>
+            <textarea id="appBio" class="form-control" placeholder="Teaching lineage, approach, and experience" required></textarea>
+          </div>
+        </div>
+
+        <label class="consent-row" for="appSpaceMatch" id="spaceMatchBox">
+          <input type="checkbox" id="appSpaceMatch" />
+          <span id="appSpaceMatchLabel">I'm open to renting nearby studio space for group classes</span>
+        </label>
+
+        <div class="form-section-heading">
+          <span>Private Verification Details</span>
+          <span class="privacy-pill">Never published publicly</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="appVerification" id="appVerificationLabel">Private Verification Credential <span class="req-star">*</span></label>
+            <input type="text" id="appVerification" class="form-control" placeholder="YCB ID, Yoga Alliance ID, or Training Institute + Year — kept private, never published" required />
+          </div>
+
+          <div class="form-field full">
+            <label for="appPrivateContact">Private WhatsApp or Email <span class="req-star">*</span></label>
+            <input type="text" id="appPrivateContact" class="form-control" placeholder="e.g., +91 98xxx xxxxx or name@example.com" required />
+            <span class="field-hint">For Saptra verification only — never published publicly</span>
+          </div>
+        </div>
+
+        <label class="consent-row" for="appConsent">
+          <input type="checkbox" id="appConsent" required />
+          <span>I confirm I consent to Saptra Wellness publishing the public profile details above on Saptra Discovery (my private verification details will never be published).</span>
+        </label>
+
+        <div class="form-error" id="applyError" role="alert"></div>
+
+        <div class="submission-fallback" id="submissionFallback">
+          <h3>Submission Ready</h3>
+          <p>Your email client should open a pre-filled draft to <strong>hello@saptrawellness.com</strong>. If no desktop mail app opened, copy the submission details below and send them manually.</p>
+          <div class="fallback-actions">
+            <button type="button" class="btn-primary" id="copySubmissionBtn">Copy Details to Clipboard</button>
+            <a class="btn-secondary" id="retryMailtoLink" href="mailto:hello@saptrawellness.com">Open Email Draft</a>
+            <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+          </div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelApplyBtn">Cancel</button>
+        <button type="submit" form="applyForm" class="btn-primary" id="submitApplyBtn">Submit via Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Concierge Match Modal -->
+  <div
+    class="modal-wrap"
+    id="matchModalWrap"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="matchModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal modal-compact">
+      <div class="modal-header">
+        <div>
+          <h2 id="matchModalTitle">Find Your Practice</h2>
+          <p>Tell us what you are looking for and we will send curated Chennai teacher or studio matches.</p>
+        </div>
+        <button type="button" class="icon-close" id="closeMatchBtn" aria-label="Close student match modal">×</button>
+      </div>
+
+      <form id="matchForm" class="modal-body" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="matchNeighborhood">Preferred Neighborhood (or Online) <span class="req-star">*</span></label>
+            <input
+              type="text"
+              id="matchNeighborhood"
+              class="form-control"
+              list="chennaiNeighborhoodSuggestions"
+              placeholder="e.g., Adyar, Valasaravakkam, Online"
+              required
+            />
+            <datalist id="chennaiNeighborhoodSuggestions">
+              <option value="Adyar"></option>
+              <option value="Alwarpet"></option>
+              <option value="Anna Nagar"></option>
+              <option value="Besant Nagar"></option>
+              <option value="KK Nagar"></option>
+              <option value="Mylapore"></option>
+              <option value="Nungambakkam"></option>
+              <option value="OMR/ECR"></option>
+              <option value="Online"></option>
+              <option value="Porur"></option>
+              <option value="Valasaravakkam"></option>
+              <option value="Velachery"></option>
+              <option value="Virugambakkam"></option>
+            </datalist>
+          </div>
+
+          <div class="form-field">
+            <label for="matchPincode">Chennai Pincode (Optional)</label>
+            <input
+              type="text"
+              id="matchPincode"
+              class="form-control"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="e.g., 600087"
+            />
+          </div>
+
+          <div class="form-field full">
+            <label for="matchFormat">Format Preference <span class="req-star">*</span></label>
+            <select id="matchFormat" class="form-control" required>
+              <option value="Studio Group Class">Studio Group Class</option>
+              <option value="1-on-1 Home Visit">1-on-1 Home Visit</option>
+              <option value="Online">Online</option>
+            </select>
+          </div>
+
+          <div class="form-field full">
+            <label for="matchStyle">Style / Goal <span class="req-star">*</span></label>
+            <input
+              type="text"
+              id="matchStyle"
+              class="form-control"
+              placeholder="e.g., Beginner Hatha, Ashtanga, Pranayama, Stress Relief"
+              required
+            />
+          </div>
+
+          <div class="form-field full">
+            <label for="matchContact">Student WhatsApp or Email <span class="req-star">*</span></label>
+            <input
+              type="text"
+              id="matchContact"
+              class="form-control"
+              placeholder="e.g., +91 98xxx xxxxx or you@example.com"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-error" id="matchError" role="alert"></div>
+
+        <div class="submission-fallback" id="matchFallback">
+          <h3>Match Request Ready</h3>
+          <p>Your email client should open a pre-filled request to <strong>hello@saptrawellness.com</strong>. If no desktop mail app opened, copy your request below and send it manually.</p>
+          <div class="fallback-actions">
+            <button type="button" class="btn-primary" id="copyMatchBtn">Copy Request</button>
+            <a class="btn-secondary" id="retryMatchMailtoLink" href="mailto:hello@saptrawellness.com">Open Email Draft</a>
+            <span class="copy-status" id="matchCopyStatus" aria-live="polite"></span>
+          </div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelMatchBtn">Cancel</button>
+        <button type="submit" form="matchForm" class="btn-primary" id="submitMatchBtn">Request Personal Match</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CSV_HEADERS = [
+        'id',
+        'type',
+        'name',
+        'neighborhood',
+        'styles',
+        'format',
+        'languages',
+        'starting_price',
+        'bio',
+        'contact_link',
+        'consent_verified'
+      ];
+
+      const SHORTLIST_STORAGE_KEY = 'saptra_discovery_shortlist_v1';
+      const KNOWN_ACRONYMS = new Set(['OMR', 'ECR', 'KK', 'RA']);
+      const MINOR_WORDS = new Set(['and', 'or', 'of', 'on', 'in', 'for', 'to', 'with', 'the', 'at', 'by']);
+
+      // Client-side Chennai Neighborhood Adjacency Map
+      const CHENNAI_NEARBY = {
+        'adyar': ['Besant Nagar', 'Thiruvanmiyur', 'Kotturpuram', 'Indira Nagar', 'Mylapore', 'Guindy'],
+        'besant nagar': ['Adyar', 'Thiruvanmiyur', 'Indira Nagar', 'Kotturpuram'],
+        'thiruvanmiyur': ['Adyar', 'Besant Nagar', 'Taramani', 'Perungudi', 'OMR'],
+        'kotturpuram': ['Adyar', 'Alwarpet', 'RA Puram', 'Guindy'],
+        'indira nagar': ['Adyar', 'Besant Nagar', 'Thiruvanmiyur', 'Kotturpuram'],
+        'alwarpet': ['Mylapore', 'Teynampet', 'RA Puram', 'Nandanam', 'Abhiramapuram', 'Kotturpuram'],
+        'mylapore': ['Alwarpet', 'RA Puram', 'Mandaveli', 'Triplicane', 'Adyar'],
+        'ra puram': ['Alwarpet', 'Mylapore', 'Adyar', 'Kotturpuram'],
+        'teynampet': ['Alwarpet', 'Nungambakkam', 'T Nagar', 'Nandanam'],
+        'valasaravakkam': ['Virugambakkam', 'Porur', 'KK Nagar', 'Saligramam', 'Vadapalani', 'Ramapuram'],
+        'virugambakkam': ['Valasaravakkam', 'Saligramam', 'KK Nagar', 'Vadapalani'],
+        'porur': ['Valasaravakkam', 'Ramapuram', 'Iyyappanthangal', 'Guindy'],
+        'kk nagar': ['Valasaravakkam', 'Virugambakkam', 'Vadapalani', 'Ashok Nagar', 'Kodambakkam'],
+        'saligramam': ['Virugambakkam', 'Valasaravakkam', 'Vadapalani', 'Kodambakkam'],
+        'vadapalani': ['Virugambakkam', 'Saligramam', 'KK Nagar', 'Kodambakkam', 'Valasaravakkam'],
+        'ramapuram': ['Valasaravakkam', 'Porur', 'Guindy', 'Nandambakkam'],
+        'anna nagar': ['Kilpauk', 'Shenoy Nagar', 'Mogappair', 'Aminjikarai', 'Arumbakkam'],
+        'kilpauk': ['Anna Nagar', 'Egmore', 'Chetpet', 'Shenoy Nagar'],
+        'mogappair': ['Anna Nagar', 'Ambattur', 'Nolambur'],
+        'velachery': ['Guindy', 'Adyar', 'Taramani', 'Pallikaranai', 'Madipakkam'],
+        'guindy': ['Velachery', 'Adyar', 'Ekkatuthangal', 'Saidapet', 'Ramapuram'],
+        'taramani': ['Velachery', 'Thiruvanmiyur', 'Perungudi', 'Adyar'],
+        'perungudi': ['Taramani', 'Thiruvanmiyur', 'Velachery', 'OMR'],
+        'madipakkam': ['Velachery', 'Pallikaranai', 'Nanganallur'],
+        'nungambakkam': ['Teynampet', 'Kilpauk', 'Egmore', 'Kodambakkam', 'T Nagar'],
+        't nagar': ['Teynampet', 'Nungambakkam', 'Kodambakkam', 'Saidapet', 'Nandanam'],
+        'kodambakkam': ['T Nagar', 'Vadapalani', 'Nungambakkam', 'KK Nagar', 'Saligramam'],
+        'egmore': ['Kilpauk', 'Nungambakkam', 'Chetpet'],
+        'omr': ['Thiruvanmiyur', 'Taramani', 'Perungudi', 'ECR'],
+        'ecr': ['Thiruvanmiyur', 'Besant Nagar', 'OMR']
+      };
+
+      const ONBOARDING_CONFIG = {
+        Teacher: {
+          nameLabel: 'Full Name',
+          namePlaceholder: 'e.g., Ananya Krishnan',
+          neighborhoodLabel: 'Chennai Neighborhood',
+          neighborhoodPlaceholder: 'Chennai Neighborhood, e.g., Adyar',
+          formatPlaceholder: 'e.g., Studio Group, Private, Online',
+          priceLabel: 'Starting Price',
+          pricePlaceholder: 'e.g., Drop-in ₹600',
+          contactLabel: 'Public Student Contact Link',
+          contactPlaceholder: 'Instagram URL, Website, or public wa.me link',
+          bioLabel: 'Bio',
+          bioPlaceholder: 'Teaching lineage, approach, and experience',
+          spaceMatchLabel: "I'm open to renting nearby studio space for group classes",
+          verificationLabel: 'Private Verification Credential',
+          verificationPlaceholder: 'YCB ID, Yoga Alliance ID, or Training Institute + Year — kept private, never published'
+        },
+        Studio: {
+          nameLabel: 'Studio Name',
+          namePlaceholder: 'e.g., Prana Shala Chennai',
+          neighborhoodLabel: 'Chennai Locality / Landmark',
+          neighborhoodPlaceholder: 'Chennai Locality / Landmark, e.g., Alwarpet',
+          formatPlaceholder: 'e.g., Studio Group, Workshops, Teacher Rentals',
+          priceLabel: 'Starting Price',
+          pricePlaceholder: 'e.g., Drop-in ₹500 • Monthly ₹3,500',
+          contactLabel: 'Public Student Contact Link',
+          contactPlaceholder: 'Instagram URL, Website, or studio booking link',
+          bioLabel: 'Bio & Space Overview',
+          bioPlaceholder: 'Space vibe, lineages taught, hall capacity, and whether off-peak studio hours are open for teacher rentals',
+          spaceMatchLabel: 'Our studio has off-peak hours available for verified teachers to rent',
+          verificationLabel: 'Google Maps Business Profile URL',
+          verificationPlaceholder: 'Google Maps Business Profile URL — kept private, never published'
+        }
+      };
+
+      const state = {
+        allVerified: [],
+        type: 'All',
+        neighborhood: '',
+        style: '',
+        q: '',
+        onlySaved: false,
+        shortlist: new Set(),
+        activeDrawerItem: null,
+        onboardingType: 'Teacher',
+        lastFocusedEl: null,
+        lastSubmissionText: '',
+        lastMatchText: ''
+      };
+
+      // DOM elements
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const typeFilterRow = document.getElementById('typeFilterRow');
+      const neighborhoodFilterRow = document.getElementById('neighborhoodFilterRow');
+      const styleFilterRow = document.getElementById('styleFilterRow');
+      const resultsCount = document.getElementById('resultsCount');
+      const shortlistToggleBtn = document.getElementById('shortlistToggleBtn');
+      const shortlistBtnLabel = document.getElementById('shortlistBtnLabel');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const listingsGrid = document.getElementById('listingsGrid');
+      const nearbySection = document.getElementById('nearbySection');
+      const nearbySub = document.getElementById('nearbySub');
+      const nearbyGrid = document.getElementById('nearbyGrid');
+
+      const backdropOverlay = document.getElementById('backdropOverlay');
+      const profileDrawer = document.getElementById('profileDrawer');
+      const drawerKicker = document.getElementById('drawerKicker');
+      const drawerBookmarkBtn = document.getElementById('drawerBookmarkBtn');
+      const drawerBody = document.getElementById('drawerBody');
+      const drawerFooter = document.getElementById('drawerFooter');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+      // Onboarding modal elements
+      const applyModalWrap = document.getElementById('applyModalWrap');
+      const openApplyHeaderBtn = document.getElementById('openApplyHeaderBtn');
+      const openApplyFooterBtn = document.getElementById('openApplyFooterBtn');
+      const closeApplyBtn = document.getElementById('closeApplyBtn');
+      const cancelApplyBtn = document.getElementById('cancelApplyBtn');
+      const applyForm = document.getElementById('applyForm');
+      const toggleTeacherBtn = document.getElementById('toggleTeacherBtn');
+      const toggleStudioBtn = document.getElementById('toggleStudioBtn');
+      const appTypeInput = document.getElementById('appType');
+      const appSpaceMatchInput = document.getElementById('appSpaceMatch');
+      const appSpaceMatchLabel = document.getElementById('appSpaceMatchLabel');
+      const applyError = document.getElementById('applyError');
+      const submissionFallback = document.getElementById('submissionFallback');
+      const copySubmissionBtn = document.getElementById('copySubmissionBtn');
+      const retryMailtoLink = document.getElementById('retryMailtoLink');
+      const copyStatus = document.getElementById('copyStatus');
+
+      // Student concierge match modal elements
+      const matchModalWrap = document.getElementById('matchModalWrap');
+      const openMatchHeroBtn = document.getElementById('openMatchHeroBtn');
+      const closeMatchBtn = document.getElementById('closeMatchBtn');
+      const cancelMatchBtn = document.getElementById('cancelMatchBtn');
+      const matchForm = document.getElementById('matchForm');
+      const matchNeighborhoodInput = document.getElementById('matchNeighborhood');
+      const matchPincodeInput = document.getElementById('matchPincode');
+      const matchFormatSelect = document.getElementById('matchFormat');
+      const matchStyleInput = document.getElementById('matchStyle');
+      const matchContactInput = document.getElementById('matchContact');
+      const matchError = document.getElementById('matchError');
+      const matchFallback = document.getElementById('matchFallback');
+      const copyMatchBtn = document.getElementById('copyMatchBtn');
+      const retryMatchMailtoLink = document.getElementById('retryMatchMailtoLink');
+      const matchCopyStatus = document.getElementById('matchCopyStatus');
+
+      function createEl(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function createBookmarkSvg(isSaved) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', isSaved ? 'currentColor' : 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('d', 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z');
+        svg.appendChild(path);
+        return svg;
+      }
+
+      // Sanitization & Title Case Normalization
+      function sanitizeCsvField(rawValue, preserveLineBreaks = false) {
+        let text = String(rawValue === undefined || rawValue === null ? '' : rawValue);
+        text = text.replace(/<!--[\s\S]*?-->/g, ' ');
+        text = text.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ');
+        text = text.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
+        const breakToken = preserveLineBreaks ? '\n' : ' ';
+        text = text.replace(/<br\s*\/?>/gi, breakToken);
+        text = text.replace(/<\/?(?:p|div|li|tr|h[1-6]|blockquote)[^>]*>/gi, breakToken);
+        text = text.replace(/<[^>]*>/g, '');
+
+        if (preserveLineBreaks) {
+          return text
+            .replace(/\r\n?/g, '\n')
+            .replace(/[ \t\f\v]+/g, ' ')
+            .replace(/ *\n */g, '\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+        }
+        return text.replace(/\s+/g, ' ').trim();
+      }
+
+      function toTitleCaseSegment(segment, isFirstWord) {
+        const clean = segment.trim();
+        if (!clean) return '';
+        const upper = clean.toUpperCase();
+        if (KNOWN_ACRONYMS.has(upper)) {
+          return upper;
+        }
+        const lower = clean.toLowerCase();
+        if (!isFirstWord && MINOR_WORDS.has(lower)) {
+          return lower;
+        }
+        return lower.charAt(0).toUpperCase() + lower.slice(1);
+      }
+
+      function toCleanTitleCase(rawValue) {
+        const cleaned = sanitizeCsvField(rawValue, false);
+        if (!cleaned) return '';
+
+        const words = cleaned.split(' ');
+        return words
+          .map((word, wordIdx) => {
+            const parts = word.split(/([/-])/);
+            return parts
+              .map((part, partIdx) => {
+                if (part === '/' || part === '-') return part;
+                const isFirst = wordIdx === 0 && partIdx === 0;
+                return toTitleCaseSegment(part, isFirst);
+              })
+              .join('');
+          })
+          .join(' ');
+      }
+
+      function normalizeDelimitedTitleCase(rawValue) {
+        const cleaned = sanitizeCsvField(rawValue, false);
+        if (!cleaned) return '';
+        return cleaned
+          .split(/[|,]+/)
+          .map(item => toCleanTitleCase(item))
+          .filter(Boolean)
+          .join(', ');
+      }
+
+      function normalizeLocalityKey(locality) {
+        return String(locality || '')
+          .toLowerCase()
+          .replace(/\(\s*\d{6}\s*\)/g, '')
+          .replace(/\./g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function getNearbyNeighborhoods(locality) {
+        const key = normalizeLocalityKey(locality);
+        return CHENNAI_NEARBY[key] || [];
+      }
+
+      function normalizeCsvRow(rawRow, rowIndex) {
+        const typeNorm = toCleanTitleCase(rawRow.type);
+        const nameNorm = sanitizeCsvField(rawRow.name, false);
+        const neighborhoodNorm = toCleanTitleCase(rawRow.neighborhood);
+        const idNorm = sanitizeCsvField(rawRow.id, false) || `${typeNorm || 'practice'}-${nameNorm || rowIndex}-${neighborhoodNorm || rowIndex}`;
+
+        return {
+          id: idNorm,
+          type: typeNorm,
+          name: nameNorm,
+          neighborhood: neighborhoodNorm,
+          styles: normalizeDelimitedTitleCase(rawRow.styles),
+          format: normalizeDelimitedTitleCase(rawRow.format),
+          languages: normalizeDelimitedTitleCase(rawRow.languages),
+          starting_price: sanitizeCsvField(rawRow.starting_price, false),
+          bio: sanitizeCsvField(rawRow.bio, true),
+          contact_link: sanitizeCsvField(rawRow.contact_link, false),
+          consent_verified: sanitizeCsvField(rawRow.consent_verified, false).toLowerCase()
+        };
+      }
+
+      function parseRFC4180CSV(rawText) {
+        if (!rawText) return [];
+        const text = rawText.charCodeAt(0) === 0xFEFF ? rawText.slice(1) : rawText;
+
+        const rows = [];
+        let currentRow = [];
+        let currentField = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"') {
+              if (next === '"') {
+                currentField += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              currentField += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              currentRow.push(currentField);
+              currentField = '';
+            } else if (ch === '\r') {
+              if (next === '\n') {
+                i++;
+              }
+              currentRow.push(currentField);
+              if (currentRow.some(cell => cell.trim() !== '')) {
+                rows.push(currentRow);
+              }
+              currentRow = [];
+              currentField = '';
+            } else if (ch === '\n') {
+              currentRow.push(currentField);
+              if (currentRow.some(cell => cell.trim() !== '')) {
+                rows.push(currentRow);
+              }
+              currentRow = [];
+              currentField = '';
+            } else {
+              currentField += ch;
+            }
+          }
+        }
+
+        if (currentField.length > 0 || currentRow.length > 0) {
+          currentRow.push(currentField);
+          if (currentRow.some(cell => cell.trim() !== '')) {
+            rows.push(currentRow);
+          }
+        }
+
+        if (rows.length < 2) return [];
+
+        const rawHeaders = rows[0].map(h => h.trim());
+        const headerIndexMap = {};
+        rawHeaders.forEach((header, idx) => {
+          headerIndexMap[header] = idx;
+        });
+
+        return rows.slice(1).map(row => {
+          const record = {};
+          CSV_HEADERS.forEach((expectedKey, fallbackIdx) => {
+            const idx = Object.prototype.hasOwnProperty.call(headerIndexMap, expectedKey)
+              ? headerIndexMap[expectedKey]
+              : fallbackIdx;
+            record[expectedKey] = row[idx] !== undefined ? row[idx] : '';
+          });
+          return record;
+        });
+      }
+
+      function splitStyles(stylesText) {
+        return String(stylesText || '')
+          .split(/[|,]/)
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      function uniqueSorted(values) {
+        const seen = new Map();
+        values.forEach(val => {
+          const clean = String(val || '').trim();
+          if (!clean) return;
+          const key = clean.toLowerCase();
+          if (!seen.has(key)) {
+            seen.set(key, clean);
+          }
+        });
+        return Array.from(seen.values()).sort((a, b) => a.localeCompare(b));
+      }
+
+      function normalizeTypeParam(val) {
+        const clean = String(val || '').trim().toLowerCase();
+        if (clean === 'teacher') return 'Teacher';
+        if (clean === 'studio') return 'Studio';
+        return 'All';
+      }
+
+      function loadShortlist() {
+        try {
+          const raw = window.localStorage.getItem(SHORTLIST_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.shortlist = new Set(parsed.map(String));
+          }
+        } catch (_) {
+          state.shortlist = new Set();
+        }
+      }
+
+      function saveShortlist() {
+        try {
+          window.localStorage.setItem(SHORTLIST_STORAGE_KEY, JSON.stringify(Array.from(state.shortlist)));
+        } catch (_) {}
+      }
+
+      function isShortlisted(item) {
+        return state.shortlist.has(String(item.id));
+      }
+
+      function updateShortlistUI() {
+        const validIds = new Set(state.allVerified.map(item => String(item.id)));
+        let savedCount = 0;
+        state.shortlist.forEach(id => {
+          if (validIds.has(id)) savedCount++;
+        });
+        const displayCount = state.allVerified.length > 0 ? savedCount : state.shortlist.size;
+        shortlistBtnLabel.textContent = `Saved (${displayCount})`;
+        shortlistToggleBtn.classList.toggle('active', state.onlySaved);
+        shortlistToggleBtn.setAttribute('aria-pressed', String(state.onlySaved));
+
+        if (state.activeDrawerItem) {
+          const saved = isShortlisted(state.activeDrawerItem);
+          drawerBookmarkBtn.classList.toggle('saved', saved);
+          drawerBookmarkBtn.setAttribute('aria-pressed', String(saved));
+          drawerBookmarkBtn.setAttribute('aria-label', saved ? 'Remove from shortlist' : 'Save to shortlist');
+          drawerBookmarkBtn.title = saved ? 'Remove from shortlist' : 'Save to shortlist';
+          drawerBookmarkBtn.innerHTML = '';
+          drawerBookmarkBtn.appendChild(createBookmarkSvg(saved));
+        }
+      }
+
+      function toggleShortlist(item) {
+        const id = String(item.id);
+        if (state.shortlist.has(id)) {
+          state.shortlist.delete(id);
+        } else {
+          state.shortlist.add(id);
+        }
+        saveShortlist();
+        updateShortlistUI();
+        renderListings();
+      }
+
+      function initStateFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        state.type = normalizeTypeParam(params.get('type'));
+        state.neighborhood = (params.get('neighborhood') || '').trim();
+        state.style = (params.get('style') || '').trim();
+        state.q = (params.get('q') || '').trim();
+        state.onlySaved = params.get('saved') === '1';
+
+        searchInput.value = state.q;
+        clearSearchBtn.classList.toggle('visible', state.q.length > 0);
+      }
+
+      function syncUrl() {
+        const params = new URLSearchParams();
+        if (state.type && state.type !== 'All') params.set('type', state.type);
+        if (state.neighborhood) params.set('neighborhood', state.neighborhood);
+        if (state.style) params.set('style', state.style);
+        if (state.q.trim()) params.set('q', state.q.trim());
+        if (state.onlySaved) params.set('saved', '1');
+
+        const qs = params.toString();
+        const nextUrl = qs
+          ? `${window.location.pathname}?${qs}${window.location.hash}`
+          : `${window.location.pathname}${window.location.hash}`;
+
+        try {
+          window.history.replaceState(null, '', nextUrl);
+        } catch (_) {}
+      }
+
+      function isAnyFilterActive() {
+        return (
+          state.type !== 'All' ||
+          state.neighborhood !== '' ||
+          state.style !== '' ||
+          state.q.trim() !== '' ||
+          state.onlySaved
+        );
+      }
+
+      function renderFilterControls() {
+        const types = ['All', 'Teacher', 'Studio'];
+        typeFilterRow.textContent = '';
+        types.forEach(typeVal => {
+          const btn = createEl('button', 'filter-pill' + (state.type === typeVal ? ' active' : ''), typeVal);
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(state.type === typeVal));
+          btn.addEventListener('click', () => {
+            state.type = typeVal;
+            renderAll();
+          });
+          typeFilterRow.appendChild(btn);
+        });
+
+        const neighborhoods = uniqueSorted(state.allVerified.map(item => item.neighborhood));
+        neighborhoodFilterRow.textContent = '';
+        const allHoodBtn = createEl('button', 'filter-pill' + (state.neighborhood === '' ? ' active' : ''), 'All');
+        allHoodBtn.type = 'button';
+        allHoodBtn.setAttribute('aria-pressed', String(state.neighborhood === ''));
+        allHoodBtn.addEventListener('click', () => {
+          state.neighborhood = '';
+          renderAll();
+        });
+        neighborhoodFilterRow.appendChild(allHoodBtn);
+
+        neighborhoods.forEach(hood => {
+          const isActive = state.neighborhood.toLowerCase() === hood.toLowerCase();
+          const btn = createEl('button', 'filter-pill' + (isActive ? ' active' : ''), hood);
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.addEventListener('click', () => {
+            state.neighborhood = isActive ? '' : hood;
+            renderAll();
+          });
+          neighborhoodFilterRow.appendChild(btn);
+        });
+
+        const allStyles = [];
+        state.allVerified.forEach(item => {
+          splitStyles(item.styles).forEach(s => allStyles.push(s));
+        });
+        const uniqueStyles = uniqueSorted(allStyles);
+
+        styleFilterRow.textContent = '';
+        const allStyleBtn = createEl('button', 'filter-pill' + (state.style === '' ? ' active' : ''), 'All');
+        allStyleBtn.type = 'button';
+        allStyleBtn.setAttribute('aria-pressed', String(state.style === ''));
+        allStyleBtn.addEventListener('click', () => {
+          state.style = '';
+          renderAll();
+        });
+        styleFilterRow.appendChild(allStyleBtn);
+
+        uniqueStyles.forEach(styleVal => {
+          const isActive = state.style.toLowerCase() === styleVal.toLowerCase();
+          const btn = createEl('button', 'filter-pill' + (isActive ? ' active' : ''), styleVal);
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.addEventListener('click', () => {
+            state.style = isActive ? '' : styleVal;
+            renderAll();
+          });
+          styleFilterRow.appendChild(btn);
+        });
+      }
+
+      function matchesBaseFilters(item, { ignoreNeighborhood = false, ignoreQuery = false } = {}) {
+        const qLower = state.q.trim().toLowerCase();
+        const typeLower = state.type.toLowerCase();
+        const hoodLower = state.neighborhood.toLowerCase();
+        const styleLower = state.style.toLowerCase();
+
+        if (state.onlySaved && !isShortlisted(item)) {
+          return false;
+        }
+        if (state.type !== 'All' && item.type.toLowerCase() !== typeLower) {
+          return false;
+        }
+        if (!ignoreNeighborhood && hoodLower && item.neighborhood.toLowerCase() !== hoodLower) {
+          return false;
+        }
+        if (styleLower) {
+          const itemStyles = splitStyles(item.styles).map(s => s.toLowerCase());
+          if (!itemStyles.includes(styleLower)) return false;
+        }
+        if (!ignoreQuery && qLower) {
+          const searchable = [
+            item.name,
+            item.neighborhood,
+            item.styles,
+            item.format,
+            item.languages,
+            item.bio
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!searchable.includes(qLower)) return false;
+        }
+        return true;
+      }
+
+      function getFilteredListings() {
+        return state.allVerified.filter(item => matchesBaseFilters(item));
+      }
+
+      function getNearbyListings(primaryItems) {
+        const targetLocality = state.neighborhood || (!state.style && getNearbyNeighborhoods(state.q).length ? state.q.trim() : '');
+        if (!targetLocality) return { targetLocality: '', items: [] };
+
+        const adjacentList = getNearbyNeighborhoods(targetLocality);
+        if (!adjacentList.length) return { targetLocality: '', items: [] };
+
+        const adjacentKeys = new Set(adjacentList.map(normalizeLocalityKey));
+        const primaryIds = new Set(primaryItems.map(i => String(i.id)));
+
+        const matches = state.allVerified.filter(item => {
+          if (primaryIds.has(String(item.id))) return false;
+          const itemHoodKey = normalizeLocalityKey(item.neighborhood);
+          if (!adjacentKeys.has(itemHoodKey)) return false;
+          return matchesBaseFilters(item, { ignoreNeighborhood: true, ignoreQuery: !state.neighborhood });
+        });
+
+        return {
+          targetLocality: toCleanTitleCase(targetLocality),
+          items: matches
+        };
+      }
+
+      function createListingCard(item) {
+        const card = createEl('article', 'card');
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `View profile for ${item.name}`);
+
+        const topSection = createEl('div');
+        const cardTop = createEl('div', 'card-top');
+
+        const badgeGroup = createEl('div', 'badge-group');
+        const isStudio = item.type.toLowerCase() === 'studio';
+        badgeGroup.appendChild(createEl('span', `badge${isStudio ? ' studio' : ''}`, item.type || 'Practice'));
+        if (item.neighborhood) {
+          badgeGroup.appendChild(createEl('span', 'neighborhood-label', item.neighborhood));
+        }
+        cardTop.appendChild(badgeGroup);
+
+        const topRight = createEl('div', 'card-top-right');
+        if (item.starting_price) {
+          topRight.appendChild(createEl('span', 'price', item.starting_price));
+        }
+
+        const saved = isShortlisted(item);
+        const bookmarkBtn = createEl('button', `bookmark-btn${saved ? ' saved' : ''}`);
+        bookmarkBtn.type = 'button';
+        bookmarkBtn.setAttribute('aria-label', saved ? `Remove ${item.name} from shortlist` : `Save ${item.name} to shortlist`);
+        bookmarkBtn.setAttribute('aria-pressed', String(saved));
+        bookmarkBtn.title = saved ? 'Remove from shortlist' : 'Save to shortlist';
+        bookmarkBtn.appendChild(createBookmarkSvg(saved));
+
+        bookmarkBtn.addEventListener('click', event => {
+          event.stopPropagation();
+          toggleShortlist(item);
+        });
+        bookmarkBtn.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.stopPropagation();
+          }
+        });
+
+        topRight.appendChild(bookmarkBtn);
+        cardTop.appendChild(topRight);
+        topSection.appendChild(cardTop);
+
+        topSection.appendChild(createEl('h2', '', item.name));
+
+        if (item.format || item.languages) {
+          const meta = createEl('div', 'card-meta');
+          if (item.format) meta.appendChild(createEl('span', '', item.format));
+          if (item.format && item.languages) meta.appendChild(createEl('span', '', '•'));
+          if (item.languages) meta.appendChild(createEl('span', '', item.languages));
+          topSection.appendChild(meta);
+        }
+
+        const stylesList = splitStyles(item.styles);
+        if (stylesList.length > 0) {
+          const tagsWrap = createEl('div', 'tags');
+          stylesList.forEach(styleTag => {
+            tagsWrap.appendChild(createEl('span', 'tag', styleTag));
+          });
+          topSection.appendChild(tagsWrap);
+        }
+
+        const footer = createEl('div', 'card-footer');
+        footer.appendChild(createEl('span', 'card-footer-label', 'View full profile'));
+        const arrow = createEl('span', 'card-footer-arrow', '→');
+        arrow.setAttribute('aria-hidden', 'true');
+        footer.appendChild(arrow);
+
+        card.appendChild(topSection);
+        card.appendChild(footer);
+
+        card.addEventListener('click', () => openDrawer(item, card));
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openDrawer(item, card);
+          }
+        });
+
+        return card;
+      }
+
+      function renderStateBox({ warm = false, title, message, actions = [] }) {
+        const box = createEl('div', warm ? 'state-box warm-empty' : 'state-box');
+        box.appendChild(createEl('h3', '', title));
+        box.appendChild(createEl('p', '', message));
+        if (actions.length > 0) {
+          const actionsWrap = createEl('div', 'state-actions');
+          actions.forEach(btn => actionsWrap.appendChild(btn));
+          box.appendChild(actionsWrap);
+        }
+        listingsGrid.appendChild(box);
+      }
+
+      function renderNearbySection(primaryItems) {
+        const { targetLocality, items } = getNearbyListings(primaryItems);
+        nearbyGrid.textContent = '';
+
+        if (!targetLocality || items.length === 0) {
+          nearbySection.classList.remove('visible');
+          return;
+        }
+
+        const adjacentNames = [...new Set(items.map(i => i.neighborhood))].join(', ');
+        nearbySub.textContent = `Also available near ${targetLocality} (${adjacentNames})`;
+        items.forEach(item => nearbyGrid.appendChild(createListingCard(item)));
+        nearbySection.classList.add('visible');
+      }
+
+      function renderListings() {
+        const filtered = getFilteredListings();
+        const total = state.allVerified.length;
+        const activeFilter = isAnyFilterActive();
+
+        const plural = filtered.length === 1 ? 'practice' : 'practices';
+        resultsCount.textContent = '';
+        resultsCount.appendChild(document.createTextNode('Showing '));
+        resultsCount.appendChild(createEl('strong', '', String(filtered.length)));
+        resultsCount.appendChild(document.createTextNode(' of '));
+        resultsCount.appendChild(createEl('strong', '', String(total)));
+        resultsCount.appendChild(document.createTextNode(` verified ${plural}`));
+
+        resetFiltersBtn.classList.toggle('visible', activeFilter);
+        updateShortlistUI();
+
+        listingsGrid.textContent = '';
+
+        if (total === 0) {
+          nearbySection.classList.remove('visible');
+          const applyBtn = createEl('button', 'btn-primary', 'List Your Practice');
+          applyBtn.type = 'button';
+          applyBtn.addEventListener('click', () => openApplyModal(applyBtn));
+
+          const matchBtn = createEl('button', 'btn-secondary', 'Request a Personal Match');
+          matchBtn.type = 'button';
+          matchBtn.addEventListener('click', () => openMatchModal(matchBtn));
+
+          renderStateBox({
+            warm: true,
+            title: 'No verified listings yet',
+            message: 'Our Chennai directory is growing. Teachers and studios can apply for inclusion, or students can request a personal match.',
+            actions: [applyBtn, matchBtn]
+          });
+          return;
+        }
+
+        if (filtered.length === 0) {
+          const searchedHood = state.neighborhood || (!state.style ? state.q.trim() : '');
+          const searchedStyle = state.style || (state.neighborhood && state.q.trim() ? state.q.trim() : '');
+
+          if (state.onlySaved && state.shortlist.size === 0) {
+            nearbySection.classList.remove('visible');
+            const viewAllBtn = createEl('button', 'btn-primary', 'Browse All Practices');
+            viewAllBtn.type = 'button';
+            viewAllBtn.addEventListener('click', () => {
+              state.onlySaved = false;
+              renderAll();
+            });
+
+            renderStateBox({
+              warm: true,
+              title: 'Your shortlist is empty',
+              message: 'Tap the bookmark icon on any teacher or studio card to save your favorite practices locally without creating an account.',
+              actions: [viewAllBtn]
+            });
+            return;
+          }
+
+          const requestBtn = createEl('button', 'btn-primary', 'Request a Teacher in This Neighborhood');
+          requestBtn.type = 'button';
+          requestBtn.addEventListener('click', () => {
+            openMatchModal(requestBtn, {
+              neighborhood: searchedHood,
+              style: searchedStyle
+            });
+          });
+
+          const resetBtn = createEl('button', 'btn-secondary', 'Reset all filters');
+          resetBtn.type = 'button';
+          resetBtn.addEventListener('click', resetFilters);
+
+          const areaLabel = searchedHood ? ` in "${searchedHood}"` : '';
+          renderStateBox({
+            warm: true,
+            title: 'No verified practices found for this search',
+            message: `We are actively onboarding vetted teachers and studios${areaLabel}. Share what you are looking for and our team will personally match you.`,
+            actions: [requestBtn, resetBtn]
+          });
+          renderNearbySection(filtered);
+          return;
+        }
+
+        filtered.forEach(item => {
+          listingsGrid.appendChild(createListingCard(item));
+        });
+
+        renderNearbySection(filtered);
+      }
+
+      function renderAll() {
+        syncUrl();
+        renderFilterControls();
+        renderListings();
+      }
+
+      function resetFilters() {
+        state.type = 'All';
+        state.neighborhood = '';
+        state.style = '';
+        state.q = '';
+        state.onlySaved = false;
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('visible');
+        renderAll();
+      }
+
+      function buildDrawerCta(item) {
+        const raw = (item.contact_link || '').trim();
+        const fallbackSubject = `Inquiry about ${item.name} — Saptra Discovery`;
+        const fallbackBody = [
+          'Hi Saptra Wellness team,',
+          '',
+          `I would like to connect with ${item.name} (${item.type || 'Practice'}, ${item.neighborhood || 'Chennai'}) listed on Saptra Discovery.`,
+          '',
+          'My Name:',
+          'Preferred Days / Format:',
+          'Questions:'
+        ].join('\n');
+        const fallbackHref = `mailto:hello@saptrawellness.com?subject=${encodeURIComponent(fallbackSubject)}&body=${encodeURIComponent(fallbackBody)}`;
+
+        if (!raw) {
+          return {
+            href: fallbackHref,
+            label: 'Inquire via Saptra Wellness',
+            external: false,
+            note: 'Direct link unavailable — sends an inquiry to hello@saptrawellness.com.'
+          };
+        }
+
+        if (/^https?:\/\//i.test(raw)) {
+          return {
+            href: raw,
+            label: 'Connect Directly ↗',
+            external: true,
+            note: 'Opens their external contact page in a new tab.'
+          };
+        }
+
+        if (/^(mailto:|tel:)/i.test(raw)) {
+          return {
+            href: raw,
+            label: 'Connect Directly',
+            external: false,
+            note: 'Opens your email or phone app.'
+          };
+        }
+
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) {
+          return {
+            href: `mailto:${raw}`,
+            label: 'Email Directly',
+            external: false,
+            note: `Sends an email to ${raw}.`
+          };
+        }
+
+        if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(raw)) {
+          return {
+            href: `https://${raw}`,
+            label: 'Connect Directly ↗',
+            external: true,
+            note: 'Opens their external contact page in a new tab.'
+          };
+        }
+
+        return {
+          href: fallbackHref,
+          label: 'Inquire via Saptra Wellness',
+          external: false,
+          note: `Contact info provided: ${raw}`
+        };
+      }
+
+      function updateBodyLock() {
+        const drawerOpen = profileDrawer.classList.contains('open');
+        const applyOpen = applyModalWrap.classList.contains('open');
+        const matchOpen = matchModalWrap.classList.contains('open');
+        const anyOpen = drawerOpen || applyOpen || matchOpen;
+        document.body.classList.toggle('scroll-locked', anyOpen);
+        backdropOverlay.classList.toggle('open', anyOpen);
+        backdropOverlay.setAttribute('aria-hidden', String(!anyOpen));
+      }
+
+      function openDrawer(item, triggerEl) {
+        if (applyModalWrap.classList.contains('open')) closeApplyModal(false);
+        if (matchModalWrap.classList.contains('open')) closeMatchModal(false);
+
+        state.lastFocusedEl = triggerEl || document.activeElement;
+        state.activeDrawerItem = item;
+
+        const isStudio = item.type.toLowerCase() === 'studio';
+        drawerKicker.textContent = `${item.type || 'Practice'} • ${item.neighborhood || 'Chennai'}`;
+
+        drawerBody.textContent = '';
+
+        const titleBlock = createEl('div', 'drawer-title-block');
+        titleBlock.appendChild(createEl('span', `badge${isStudio ? ' studio' : ''}`, item.type || 'Practice'));
+        const heading = createEl('h2', '', item.name);
+        heading.id = 'drawerName';
+        titleBlock.appendChild(heading);
+        if (item.starting_price) {
+          titleBlock.appendChild(createEl('div', 'drawer-price', item.starting_price));
+        }
+        drawerBody.appendChild(titleBlock);
+
+        if (item.bio) {
+          drawerBody.appendChild(createEl('p', 'drawer-bio', item.bio));
+        }
+
+        const detailGrid = createEl('div', 'detail-grid');
+        const details = [
+          ['Neighborhood', item.neighborhood || 'Chennai'],
+          ['Practice Type', item.type || '—'],
+          ['Class Format', item.format || '—'],
+          ['Languages Spoken', item.languages || '—']
+        ];
+        details.forEach(([labelText, valueText]) => {
+          const cell = createEl('div');
+          cell.appendChild(createEl('div', 'detail-item-label', labelText));
+          cell.appendChild(createEl('div', 'detail-item-value', valueText));
+          detailGrid.appendChild(cell);
+        });
+        drawerBody.appendChild(detailGrid);
+
+        const stylesList = splitStyles(item.styles);
+        if (stylesList.length > 0) {
+          const stylesSection = createEl('div');
+          stylesSection.appendChild(createEl('div', 'drawer-section-title', 'Practice Styles'));
+          const tagsWrap = createEl('div', 'tags');
+          stylesList.forEach(s => tagsWrap.appendChild(createEl('span', 'tag', s)));
+          stylesSection.appendChild(tagsWrap);
+          drawerBody.appendChild(stylesSection);
+        }
+
+        const cta = buildDrawerCta(item);
+        drawerFooter.textContent = '';
+        const ctaLink = createEl('a', 'btn-primary drawer-cta', cta.label);
+        ctaLink.href = cta.href;
+        if (cta.external) {
+          ctaLink.target = '_blank';
+          ctaLink.rel = 'noopener noreferrer';
+        }
+        drawerFooter.appendChild(ctaLink);
+        drawerFooter.appendChild(createEl('p', 'drawer-note', cta.note));
+
+        updateShortlistUI();
+        profileDrawer.classList.add('open');
+        profileDrawer.setAttribute('aria-hidden', 'false');
+        updateBodyLock();
+        closeDrawerBtn.focus();
+      }
+
+      function closeDrawer(restoreFocus = true) {
+        if (!profileDrawer.classList.contains('open')) return;
+        profileDrawer.classList.remove('open');
+        profileDrawer.setAttribute('aria-hidden', 'true');
+        state.activeDrawerItem = null;
+        updateBodyLock();
+        if (restoreFocus && state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          state.lastFocusedEl.focus();
+        }
+      }
+
+      // Dynamic Teacher / Studio Onboarding Modal
+      function setLabelTextWithStar(labelId, text) {
+        const label = document.getElementById(labelId);
+        label.textContent = '';
+        label.appendChild(document.createTextNode(`${text} `));
+        label.appendChild(createEl('span', 'req-star', '*'));
+      }
+
+      function setOnboardingType(nextType) {
+        const typeKey = nextType === 'Studio' ? 'Studio' : 'Teacher';
+        state.onboardingType = typeKey;
+        appTypeInput.value = typeKey;
+
+        const isTeacher = typeKey === 'Teacher';
+        toggleTeacherBtn.classList.toggle('active', isTeacher);
+        toggleTeacherBtn.setAttribute('aria-checked', String(isTeacher));
+        toggleStudioBtn.classList.toggle('active', !isTeacher);
+        toggleStudioBtn.setAttribute('aria-checked', String(!isTeacher));
+
+        const cfg = ONBOARDING_CONFIG[typeKey];
+        setLabelTextWithStar('appNameLabel', cfg.nameLabel);
+        document.getElementById('appName').placeholder = cfg.namePlaceholder;
+
+        setLabelTextWithStar('appNeighborhoodLabel', cfg.neighborhoodLabel);
+        document.getElementById('appNeighborhood').placeholder = cfg.neighborhoodPlaceholder;
+
+        document.getElementById('appFormat').placeholder = cfg.formatPlaceholder;
+
+        setLabelTextWithStar('appPriceLabel', cfg.priceLabel);
+        document.getElementById('appPrice').placeholder = cfg.pricePlaceholder;
+
+        setLabelTextWithStar('appContactLabel', cfg.contactLabel);
+        document.getElementById('appContact').placeholder = cfg.contactPlaceholder;
+
+        setLabelTextWithStar('appBioLabel', cfg.bioLabel);
+        document.getElementById('appBio').placeholder = cfg.bioPlaceholder;
+
+        appSpaceMatchInput.checked = false;
+        appSpaceMatchLabel.textContent = cfg.spaceMatchLabel;
+
+        setLabelTextWithStar('appVerificationLabel', cfg.verificationLabel);
+        document.getElementById('appVerification').placeholder = cfg.verificationPlaceholder;
+      }
+
+      function openApplyModal(triggerEl) {
+        if (profileDrawer.classList.contains('open')) closeDrawer(false);
+        if (matchModalWrap.classList.contains('open')) closeMatchModal(false);
+
+        state.lastFocusedEl = triggerEl || document.activeElement;
+        applyError.classList.remove('visible');
+        applyError.textContent = '';
+        copyStatus.textContent = '';
+        setOnboardingType(state.onboardingType);
+        applyModalWrap.classList.add('open');
+        applyModalWrap.setAttribute('aria-hidden', 'false');
+        updateBodyLock();
+        toggleTeacherBtn.focus();
+      }
+
+      function closeApplyModal(restoreFocus = true) {
+        if (!applyModalWrap.classList.contains('open')) return;
+        applyModalWrap.classList.remove('open');
+        applyModalWrap.setAttribute('aria-hidden', 'true');
+        updateBodyLock();
+        if (restoreFocus && state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          state.lastFocusedEl.focus();
+        }
+      }
+
+      function openMailtoDraft(href) {
+        const tempLink = document.createElement('a');
+        tempLink.href = href;
+        tempLink.style.display = 'none';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+      }
+
+      async function copyTextToClipboard(text, statusEl, fallbackMsg) {
+        if (!text) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            document.body.removeChild(area);
+          }
+          statusEl.textContent = 'Copied to clipboard!';
+        } catch (_) {
+          statusEl.textContent = fallbackMsg;
+        }
+      }
+
+      function handleApplySubmit(event) {
+        event.preventDefault();
+        applyError.classList.remove('visible');
+        applyError.textContent = '';
+        copyStatus.textContent = '';
+
+        const typeVal = appTypeInput.value === 'Studio' ? 'Studio' : 'Teacher';
+        const cfg = ONBOARDING_CONFIG[typeVal];
+
+        const fields = [
+          { id: 'appName', label: cfg.nameLabel },
+          { id: 'appNeighborhood', label: cfg.neighborhoodLabel },
+          { id: 'appPincode', label: 'Chennai Pincode' },
+          { id: 'appStyles', label: 'Primary Yoga Styles' },
+          { id: 'appFormat', label: 'Class Format' },
+          { id: 'appLanguages', label: 'Languages Spoken' },
+          { id: 'appPrice', label: cfg.priceLabel },
+          { id: 'appContact', label: cfg.contactLabel },
+          { id: 'appBio', label: cfg.bioLabel },
+          { id: 'appVerification', label: cfg.verificationLabel },
+          { id: 'appPrivateContact', label: 'Private WhatsApp or Email' }
+        ];
+
+        const values = {};
+        for (const field of fields) {
+          const el = document.getElementById(field.id);
+          const val = el.value.trim();
+          if (!val) {
+            applyError.textContent = `Please complete the "${field.label}" field before submitting.`;
+            applyError.classList.add('visible');
+            el.focus();
+            return;
+          }
+          values[field.id] = val;
+        }
+
+        if (!/^\d{6}$/.test(values.appPincode)) {
+          const pinEl = document.getElementById('appPincode');
+          applyError.textContent = 'Please enter a valid 6-digit Chennai pincode (e.g., 600020 or 600087).';
+          applyError.classList.add('visible');
+          pinEl.focus();
+          return;
+        }
+
+        const consentBox = document.getElementById('appConsent');
+        if (!consentBox.checked) {
+          applyError.textContent = 'Please confirm your public listing consent before submitting.';
+          applyError.classList.add('visible');
+          consentBox.focus();
+          return;
+        }
+
+        const spaceMatchStatus = appSpaceMatchInput.checked ? 'Yes' : 'No';
+        const subject = `[Saptra Discovery] New ${typeVal} Listing: ${values.appName} (${values.appNeighborhood} - ${values.appPincode})`;
+        const bodyLines = [
+          'Saptra Discovery — Practice Listing Submission',
+          '================================================',
+          '',
+          '[PUBLIC CSV FIELDS]',
+          `type: ${typeVal}`,
+          `name: ${values.appName}`,
+          `neighborhood: ${values.appNeighborhood}`,
+          `styles: ${values.appStyles}`,
+          `format: ${values.appFormat}`,
+          `languages: ${values.appLanguages}`,
+          `starting_price: ${values.appPrice}`,
+          `contact_link: ${values.appContact}`,
+          `bio: ${values.appBio}`,
+          'consent_verified: true',
+          '',
+          '[LOCATION & SPACE-MATCHING DETAILS]',
+          `Chennai Pincode: ${values.appPincode}`,
+          `${cfg.spaceMatchLabel}: ${spaceMatchStatus}`,
+          '',
+          '[PRIVATE VERIFICATION DETAILS]',
+          `${cfg.verificationLabel}: ${values.appVerification}`,
+          `Private WhatsApp / Email (never published): ${values.appPrivateContact}`,
+          '',
+          'Consent Confirmation:',
+          '[x] I confirm I consent to Saptra Wellness publishing [PUBLIC CSV FIELDS] publicly on Saptra Discovery.'
+        ];
+        const bodyText = bodyLines.join('\n');
+
+        state.lastSubmissionText = [
+          'To: hello@saptrawellness.com',
+          `Subject: ${subject}`,
+          '',
+          bodyText
+        ].join('\n');
+
+        const mailtoHref = `mailto:hello@saptrawellness.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+        retryMailtoLink.href = mailtoHref;
+        submissionFallback.classList.add('visible');
+        openMailtoDraft(mailtoHref);
+      }
+
+      // Student Concierge Match Modal
+      function openMatchModal(triggerEl, prefill = {}) {
+        if (profileDrawer.classList.contains('open')) closeDrawer(false);
+        if (applyModalWrap.classList.contains('open')) closeApplyModal(false);
+
+        state.lastFocusedEl = triggerEl || document.activeElement;
+        matchError.classList.remove('visible');
+        matchError.textContent = '';
+        matchCopyStatus.textContent = '';
+        matchFallback.classList.remove('visible');
+
+        if (prefill.neighborhood !== undefined) {
+          matchNeighborhoodInput.value = prefill.neighborhood;
+        }
+        if (prefill.style !== undefined) {
+          matchStyleInput.value = prefill.style;
+        }
+
+        matchModalWrap.classList.add('open');
+        matchModalWrap.setAttribute('aria-hidden', 'false');
+        updateBodyLock();
+        matchNeighborhoodInput.focus();
+      }
+
+      function closeMatchModal(restoreFocus = true) {
+        if (!matchModalWrap.classList.contains('open')) return;
+        matchModalWrap.classList.remove('open');
+        matchModalWrap.setAttribute('aria-hidden', 'true');
+        updateBodyLock();
+        if (restoreFocus && state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          state.lastFocusedEl.focus();
+        }
+      }
+
+      function handleMatchSubmit(event) {
+        event.preventDefault();
+        matchError.classList.remove('visible');
+        matchError.textContent = '';
+        matchCopyStatus.textContent = '';
+
+        const fields = [
+          { el: matchNeighborhoodInput, label: 'Preferred Neighborhood (or Online)' },
+          { el: matchFormatSelect, label: 'Format Preference' },
+          { el: matchStyleInput, label: 'Style / Goal' },
+          { el: matchContactInput, label: 'Student WhatsApp or Email' }
+        ];
+
+        for (const field of fields) {
+          if (!field.el.value.trim()) {
+            matchError.textContent = `Please complete "${field.label}" before submitting.`;
+            matchError.classList.add('visible');
+            field.el.focus();
+            return;
+          }
+        }
+
+        const pincodeVal = matchPincodeInput.value.trim();
+        if (pincodeVal && !/^\d{6}$/.test(pincodeVal)) {
+          matchError.textContent = 'Please enter a valid 6-digit Chennai pincode or leave it blank.';
+          matchError.classList.add('visible');
+          matchPincodeInput.focus();
+          return;
+        }
+
+        const neighborhood = matchNeighborhoodInput.value.trim();
+        const format = matchFormatSelect.value.trim();
+        const styleGoal = matchStyleInput.value.trim();
+        const contact = matchContactInput.value.trim();
+
+        const pinTag = pincodeVal ? ` (${pincodeVal})` : '';
+        const subject = `[Student Match Request] ${neighborhood}${pinTag} — ${format}`;
+        const bodyLines = [
+          'Saptra Discovery — Personal Practice Match Request',
+          '===================================================',
+          `Preferred Neighborhood (or Online): ${neighborhood}`,
+          `Chennai Pincode: ${pincodeVal || 'Not provided'}`,
+          `Format Preference: ${format}`,
+          `Style / Goal: ${styleGoal}`,
+          `Student WhatsApp or Email: ${contact}`
+        ];
+        const bodyText = bodyLines.join('\n');
+
+        state.lastMatchText = [
+          'To: hello@saptrawellness.com',
+          `Subject: ${subject}`,
+          '',
+          bodyText
+        ].join('\n');
+
+        const mailtoHref = `mailto:hello@saptrawellness.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+        retryMatchMailtoLink.href = mailtoHref;
+        matchFallback.classList.add('visible');
+        openMailtoDraft(mailtoHref);
+      }
+
+      // Event Listeners
+      searchInput.addEventListener('input', () => {
+        state.q = searchInput.value;
+        clearSearchBtn.classList.toggle('visible', state.q.length > 0);
+        renderAll();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.q = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('visible');
+        searchInput.focus();
+        renderAll();
+      });
+
+      shortlistToggleBtn.addEventListener('click', () => {
+        state.onlySaved = !state.onlySaved;
+        renderAll();
+      });
+
+      resetFiltersBtn.addEventListener('click', resetFilters);
+
+      closeDrawerBtn.addEventListener('click', () => closeDrawer(true));
+      drawerBookmarkBtn.addEventListener('click', () => {
+        if (state.activeDrawerItem) {
+          toggleShortlist(state.activeDrawerItem);
+        }
+      });
+
+      openApplyHeaderBtn.addEventListener('click', () => openApplyModal(openApplyHeaderBtn));
+      openApplyFooterBtn.addEventListener('click', () => openApplyModal(openApplyFooterBtn));
+      closeApplyBtn.addEventListener('click', () => closeApplyModal(true));
+      cancelApplyBtn.addEventListener('click', () => closeApplyModal(true));
+      toggleTeacherBtn.addEventListener('click', () => setOnboardingType('Teacher'));
+      toggleStudioBtn.addEventListener('click', () => setOnboardingType('Studio'));
+      applyForm.addEventListener('submit', handleApplySubmit);
+      copySubmissionBtn.addEventListener('click', () => {
+        copyTextToClipboard(
+          state.lastSubmissionText,
+          copyStatus,
+          'Copy blocked — please use Open Email Draft.'
+        );
+      });
+
+      openMatchHeroBtn.addEventListener('click', () => openMatchModal(openMatchHeroBtn));
+      closeMatchBtn.addEventListener('click', () => closeMatchModal(true));
+      cancelMatchBtn.addEventListener('click', () => closeMatchModal(true));
+      matchForm.addEventListener('submit', handleMatchSubmit);
+      copyMatchBtn.addEventListener('click', () => {
+        copyTextToClipboard(
+          state.lastMatchText,
+          matchCopyStatus,
+          'Copy blocked — please use Open Email Draft.'
+        );
+      });
+
+      backdropOverlay.addEventListener('click', () => {
+        if (profileDrawer.classList.contains('open')) closeDrawer(true);
+        if (applyModalWrap.classList.contains('open')) closeApplyModal(true);
+        if (matchModalWrap.classList.contains('open')) closeMatchModal(true);
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          if (matchModalWrap.classList.contains('open')) {
+            closeMatchModal(true);
+          } else if (applyModalWrap.classList.contains('open')) {
+            closeApplyModal(true);
+          } else if (profileDrawer.classList.contains('open')) {
+            closeDrawer(true);
+          }
+        }
+      });
+
+      // Boot: load shortlist & fetch ./data/listings.csv with cache-busting query param
+      async function init() {
+        loadShortlist();
+        initStateFromUrl();
+        updateShortlistUI();
+        try {
+          const response = await fetch(`./data/listings.csv?v=${Date.now()}`, {
+            cache: 'no-store'
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const csvText = await response.text();
+          const parsedRows = parseRFC4180CSV(csvText);
+          const normalizedRows = parsedRows.map((row, idx) => normalizeCsvRow(row, idx));
+          state.allVerified = normalizedRows.filter(row => row.consent_verified === 'true');
+          renderAll();
+        } catch (err) {
+          resultsCount.textContent = 'Directory unavailable';
+          listingsGrid.textContent = '';
+          const errBox = createEl('div', 'state-box');
+          errBox.appendChild(createEl('h3', '', 'Could not load listings'));
+          const msg = createEl(
+            'p',
+            '',
+            `Unable to fetch ./data/listings.csv (${err.message}). If you are previewing locally, serve this folder over HTTP rather than opening via file://.`
+          );
+          errBox.appendChild(msg);
+          listingsGrid.appendChild(errBox);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
